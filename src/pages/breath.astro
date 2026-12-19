@@ -1,0 +1,316 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Quote from "../components/Quote.astro";
+
+// Stand-ins: swap for your two photos later
+import imgLeft from "../assets/images/offer-breath.jpg";
+import imgRight from "../assets/images/offer-freediving.jpg";
+
+const mail = "mailto:anamapnea@gmail.com?subject=Breath%20coaching%20enquiry";
+
+const topics = [
+  { title: "Mechanics", text: "Although we have all been breathing every day since birth, I’m afraid this does not mean we breathe well. So we start by understanding your current breathing mechanics, how you move air into and out of the lungs, and learning techniques to correct and improve lung function." },
+  { title: "Biochemistry", text: "As we breathe we exchange gases - namely oxygen and carbon dioxide - through our respiratory system and within the blood that courses through our bodies. These gases regulate our breathing, and through breathing practices we can balance these gases and in doing so find deeper calmness and relaxation." },
+  { title: "Nervous system", text: "Using the breath to navigate between our different states and strong emotions, however and in all ways they show up for you. This is a slow, titrating process in which we expand your window of tolerance gently and in doing so increase capacity and resilience." },
+  { title: "Interoception", text: "Developing greater and greater awareness of your internal state builds a strong body-mind connection. The more we can sense our experiences through our body, the more we can act in alignment with how we wish to show up in the world. We deepen this connection with ourselves through interoceptive practices." },
+  { title: "Breathing & sleep", text: "Circadian - and ultradian - rhythms are the absolute core foundation of our health. The different phases are associated with different brainwave states, and the ability to move - and breathe - through each phase undisturbed is essential for our wellbeing. That is why sleep is also at the core of this work. Allan Rechtschaffen said it well: “If sleep does not serve an absolutely vital function, then it is the biggest mistake the evolutionary process has ever made.”" },
+  { title: "Breathing & exercise", text: "There is much to explore with dynamic breathing patterns. Depending on your goals we can work with anything from air hunger tolerance and carbon dioxide sensitivity in day to day life, to breathing gears within energy systems and the adaptive mechanisms of hypoxia training." },
+  { title: "Resilience", text: "These practices correct breathing mechanics, balance gases in the body, and heighten interoceptive awareness, helping us move between nervous system states with greater ease and downregulate when needed. By learning these tools, we expand our window of tolerance for life's ebbs and flows, increasing our overall capacity and resilience." },
+];
+
+const steps = [
+  { label: "Arrive", text: "Online, coming to breath and body, guided" },
+  { label: "Feedback / goals", text: "Your goals dictate the coaching strategy" },
+  { label: "Explore baseline / current state", text: "We use different measures to understand your baseline and monitor your progress over the course" },
+  { label: "Explore breath", text: "I will introduce breathing practices for you depending on your goals" },
+  { label: "Integrate", text: "Consolidate the session through talk and guided practice" },
+  { label: "Home practice", text: "I will prescribe daily practices for you to build into your days until our next session" },
+];
+
+// bar colours for "How it works", light to dark
+const shades = ["#d7e5ee", "#cbdce7", "#bfd4e0", "#b4cbd9", "#a8c3d2", "#9cbacb"];
+---
+
+<BaseLayout
+  title="Breath Coaching | Anam Apnea"
+  description="1:1 online breath coaching with Róisín Loughnane: a structured course of 8–12 sessions to support sleep, breathing mechanics and nervous system regulation."
+>
+  <div class="page">
+
+    <!-- BLOCK 1 -->
+    <section class="intro" data-tone="light">
+      <div class="title">
+        <div class="block" aria-hidden="true"></div>
+        <div>
+          <h1>Breath Coaching</h1>
+          <p class="sub">A tool we can always access that can transform our lives.</p>
+        </div>
+      </div>
+
+      <div class="intro-grid">
+        <div class="intro-text">
+          <p class="lead">Breathing well is fundamental to our health and to how we meet the world around us.</p>
+          <p class="body">Structured coaching tailored to each individual. For people wanting more harmony and capacity in their lives.</p>
+          <a class="btn cta" href={mail}>Get in touch</a>
+        </div>
+
+        <aside class="details">
+          <h2>Details</h2>
+          <p>Format: 8 - 12 sessions</p>
+          <p>Location: Online</p>
+          <p>Sessions: 1 - 1.5 hr inital assessment; 30 minutes thereafter</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BLOCK 2 -->
+    <Quote cite="Thich Nhat Hanh">“Breath is the bridge which connects life to consciousness, which unites your body to your thoughts.”</Quote>
+
+    <!-- BLOCK 3: placeholders -->
+    <section class="diptych">
+      <Image src={imgLeft} alt="Roisin with camera in water column" widths={[600, 800, 1400]} sizes="50vw" />
+      <Image src={imgRight} alt="Roisin with camera on sandy bottom of sea" widths={[600, 800, 1400]} sizes="50vw" />
+    </section>
+
+    <!-- BLOCK 4 -->
+    <section class="approach" data-tone="light">
+      <h2 class="h">Approach</h2>
+      <p class="italic">Breathwork is an emerging field of study that explores the profound relationship between breathing patterns, the nervous system and human wellbeing. I bring the latest science to my practice and guidance. </p>
+
+      <div class="arows">
+        {topics.map((t) => (
+          <div class="arow">
+            <div class="alabel"><span class="rule"></span><h3>{t.title}</h3></div>
+            <p>{t.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- BLOCK 5 -->
+    <section class="how" data-tone="light">
+      <div class="how-head">
+        <h2 class="h">How it works</h2>
+        <p class="italic">The overall coaching structure is tailored to you and your goals. Each session will include guided breathing practices and these different stages</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li style={`--shade:${shades[i]}`}>
+            <span class="bar">{i + 1}. {s.label}</span>
+            <span class="rule"></span>
+            <span class="stext">{s.text}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="who" data-tone="light">
+      <h2 class="h">Who is this for?</h2>
+      <p class="italic">Breath coaching is open to everyone. Whether you are someone who knowingly struggles with your breath, with anxiety or stress, or athletes looking to optimise performance. Please contact me to discuss. I work with people who wish to develop greater capacity and resilience to thrive in their lives, working together to support your nervous system and psychosomatic experience.</p>
+      <a class="btn cta" href={mail}>Get in touch</a>
+    </section>
+
+  </div>
+
+</BaseLayout>
+
+<style>
+  .page {
+    --pad: max(6.6vw, calc((100vw - 82.5rem) / 2));  /* side margin of the top block and Who section */
+    --split: calc(34.6vw + 3rem);                     /* where the right-hand column starts */
+    --body: 1rem;                                     /* body text size */
+    --h: 3rem;                                        /* big heading size (Approach etc.) */
+    --block: #c4d9e6;                                 /* little colour block beside the heading */
+    --box: #fbfcfc;                                   /* lighter Details box */
+    --rule: rgb(38 41 46 / 0.45);                     /* thin lines */
+  }
+
+  /* shared pieces */
+  .h {
+    font-family: var(--font-founders);
+    font-weight: 300;
+    font-size: var(--h);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0 0 2.5rem;
+  }
+  .italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.5rem;
+    line-height: 1.65;
+    max-width: 50rem;
+    margin: 0 0 2.5rem;
+  }
+  .approach .italic, .how-head .italic, .who .italic  { font-size: 1.25rem; }
+  .cta {
+    min-width: 15.25rem;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 0.95rem;
+    letter-spacing: 0.35em;
+    text-align: center;
+  }
+
+  /* BLOCK 1 */
+  .intro { background: var(--bg); padding: 12rem 0 7rem; }
+  .title { display: flex; align-items: flex-start; gap: 3rem; }
+  .block { flex: none; width: 4.6rem; height: 5rem; margin-top: 0.4rem; background: var(--block); }
+  .title h1 {
+    font-family: var(--font-founders);
+    font-weight: 400;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .sub {
+    font-family: var(--font-founders);
+    font-weight: 300;
+    font-size: 1.1rem;
+    letter-spacing: 0.22em;
+    line-height: 1.7;
+    text-transform: uppercase;
+    max-width: 72rem;
+    margin: 1.4rem 0 0;
+    padding-right: var(--gutter);
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    column-gap: 4rem;
+    align-items: end;
+    padding-inline: var(--pad);
+    margin-top: 6rem;
+  }
+  .intro-text { max-width: 36rem; }
+  .lead {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.15rem;      /* was 1.3rem: lower for smaller, e.g. 1.05rem */
+    line-height: 1.4;
+    margin: 0 0 1.5rem;
+  }
+  .body { font-weight: 300; font-size: var(--body); line-height: 1.75; margin: 0 0 2.5rem; }
+  .details { background: var(--box); padding: 2.5rem; }
+  .details h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0 0 1.75rem;
+  }
+  .details p { font-weight: 300; font-size: var(--body); line-height: 1.6; margin: 0 0 0.35rem; }
+  .details p:last-child { margin-bottom: 0; }
+
+  /* BLOCK 3 */
+  .diptych { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .diptych :global(img) {
+    width: 100%;
+    height: 85svh;
+    min-height: 440px;
+    object-fit: cover;
+  }
+
+  /* BLOCK 4 */
+  .approach { background: var(--surface); padding: 8rem 6.6vw; }
+  .arows { margin-top: 5rem; display: grid; row-gap: 3rem; }
+  .arow {
+    display: grid;
+    grid-template-columns: 28vw minmax(0, 40rem);
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .alabel { display: flex; align-items: flex-start; gap: 2rem; }
+  .alabel .rule { flex: 1 1 0; min-width: 2rem; height: 1px; background: var(--rule); margin-top: 0.72rem; }
+  .alabel h3 {
+    font-family: var(--font);
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.32em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    text-align: right;
+    margin: 0;
+  }
+  .arow p { font-weight: 300; font-size: var(--body); line-height: 1.75; margin: 0; }
+
+  /* BLOCK 5 */
+  .how { background: var(--bg); padding: 8rem 0 4rem; }
+  .how-head { padding: 0 var(--gutter) 0 var(--split); margin-bottom: 4.5rem; }
+  .how-head .h { margin-bottom: 1.5rem; }
+  .how-head .italic { margin-bottom: 0; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .steps li {
+    display: grid;
+    grid-template-columns: var(--split) auto minmax(0, 38rem);
+    justify-content: start;
+    align-items: center;
+    min-height: 5rem;
+  }
+  .bar {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: right;
+    padding: 0.75rem 2.25rem 0.75rem 1rem;
+    background: var(--shade);
+    font-weight: 300;
+    font-size: 0.95rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+  }
+  .steps .rule { width: 4rem; height: 1px; background: var(--rule); margin-inline: 2.5rem 3rem; }
+  .stext { font-weight: 300; font-size: var(--body); line-height: 1.6; padding-right: var(--gutter); }
+
+  /* WHO */
+  .who { background: var(--bg); padding: 6rem var(--pad) 9rem; }
+
+  /* 60% of your screen: Details box drops below the text */
+  @media (max-width: 1040px) {
+    .intro-grid { grid-template-columns: 1fr; row-gap: 3rem; align-items: start; }
+    .details { width: 100%; }
+  }
+
+  /* 45% of your screen: one step down in size, and one photo only */
+  @media (max-width: 780px) {
+    .page { --h: 2.25rem; }
+    .intro { padding: 8.5rem 0 5rem; }
+    .title { gap: 1.5rem; }
+    .block { width: 2.75rem; height: 3rem; }
+    .title h1 { font-size: 1.85rem; }
+    .sub { font-size: 0.9rem; line-height: 1.6; margin-top: 1.1rem; }
+    .intro-grid { padding-inline: 1.75rem; margin-top: 3rem; }
+    .body { margin-bottom: 2rem; }
+    .cta { min-width: 12rem; padding: 0.85rem 2rem; font-size: 0.85rem; letter-spacing: 0.3em; }
+    .lead { font-size: 1rem; }
+    .details { padding: 2rem; }
+    .italic { font-size: 1.2rem; }
+    .approach .italic, .how-head .italic, .who .italic { font-size: 1.1rem; }
+
+    .diptych { grid-template-columns: 1fr; }
+    .diptych :global(img:nth-child(2)) { display: none; }
+    .diptych :global(img) { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
+  }
+
+  /* phones */
+  @media (max-width: 700px) {
+    .approach { padding-inline: var(--gutter); }
+    .arow { grid-template-columns: 1fr; row-gap: 0.6rem; }
+    .alabel { justify-content: flex-start; }
+    .alabel .rule { display: none; }
+    .alabel h3 { text-align: left; }
+    .how-head { padding-left: var(--gutter); }
+    .steps li { grid-template-columns: 1fr; }
+    .bar { width: 82%; justify-content: flex-start; text-align: left; padding-left: var(--gutter); min-height: 4rem; }
+    .steps .rule { display: none; }
+    .stext { padding: 0.9rem var(--gutter) 0.5rem; }
+    .who { padding-inline: var(--gutter); }
+  }
+</style>

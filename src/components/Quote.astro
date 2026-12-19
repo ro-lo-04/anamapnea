@@ -1,0 +1,45 @@
+---
+interface Props { cite?: string; color?: string }
+const { cite, color = "#6f97ad" } = Astro.props; // band colour: change per page if you like
+---
+
+<section class="quote-band" style={`--band:${color}`}>
+  <blockquote>
+    <p><slot /></p>
+    {cite && <footer>{cite}</footer>}
+  </blockquote>
+</section>
+
+<style>
+  .quote-band {
+    background-color: var(--band);
+    /* subtle grain like Tidal: delete the next line if you don't want it */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    padding: 10rem var(--gutter);
+  }
+  blockquote { margin: 0; text-align: center; max-width: 56rem; }
+  p {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 2rem;
+    line-height: 1.35;
+    text-wrap: pretty;
+    margin: 0 0 1.75rem;
+  }
+  footer {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: var(--step--1);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  @media (max-width: 780px) {
+    .quote-band { padding-block: 7rem; }
+    p { font-size: 1.5rem; }
+  }
+</style>

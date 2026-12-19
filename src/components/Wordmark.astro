@@ -1,0 +1,30 @@
+---
+const lines = ["ANAM", "APNEA"];
+---
+
+<span class="wordmark">
+  {lines.map((word, i) => (
+    <span class={`wm-line ${i === 0 ? "wm-anam" : "wm-apnea"}`}>
+      {word.split("").map((ch) => <span>{ch}</span>)}
+    </span>
+  ))}
+</span>
+
+<style is:global>
+  .wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.45em;
+    line-height: 1;
+    font-family: var(--font-display);
+    font-size: var(--wm-size, 1.9rem);
+    color: inherit;
+  }
+  .wordmark .wm-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.3em;
+  }
+    .wordmark .wm-anam { font-weight: 500; }
+  .wordmark .wm-apnea { font-size: 0.62em; font-weight: 300; }
+</style>

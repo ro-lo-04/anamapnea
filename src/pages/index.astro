@@ -1,11 +1,396 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TrainingsPanel from "../components/TrainingsPanel.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import heroLeft from "../assets/images/hero.jpg";
+import heroRight from "../assets/images/band.jpg"; // stand-in: swap for a second vertical photo later
+import portrait from "../assets/images/portrait.jpg";
+import band from "../assets/images/band.jpg";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Anam Apnea | Breath and Freediving">
+  <!-- HERO: two panels on wide screens, one on narrow -->
+  <section class="hero">
+    <div class="hero-panels">
+      <div class="panel panel-1">
+        <Image src={heroLeft} alt="Replace with a description of the photo" widths={[800, 1200, 1600]} sizes="(min-width: 951px) 50vw, 100vw" loading="eager" />
+      </div>
+      <div class="panel panel-2">
+        <Image src={heroRight} alt="Replace with a description of the photo" widths={[800, 1200, 1600]} sizes="50vw" loading="eager" />
+      </div>
+    </div>
+    <div class="hero-text">
+      <h1><span>Breath and</span> <span>Freediving</span></h1>
+      <p class="byline">With Róisín Loughnane</p>
+    </div>
+  </section>
+
+  <!-- INTRO QUOTE -->
+  <section class="section intro" data-tone="light">
+    <blockquote class="quote">
+      <p>“Your breathing and the rhythm of your breathing can return you to your ancient belonging, to the house, as Eckhart says, that you have never left, where you always live: the house of spiritual belonging.”</p>
+      <footer>John O’Donohue</footer>
+    </blockquote>
+  </section>
+
+  <!-- OFFERS: side by side on wide screens, stacked otherwise -->
+  <section class="offers" data-tone="light">
+    <article class="offer offer-breath">
+      <p class="eyebrow">1:1 &amp; Online</p>
+      <h2><a href="/breath">Breath Coaching</a></h2>
+      <p class="tagline">Cultivating inner peace, freedom and resilience using the breath.</p>
+      <div class="actions">
+        <a class="read-more" href="/breath">Read more<span class="arrow" aria-hidden="true"></span></a>
+        <a class="btn" href="mailto:anamapnea@gmail.com?subject=Get%20in%20touch">Get in touch</a>
+      </div>
+    </article>
+
+    <article class="offer offer-freediving">
+      <p class="eyebrow">Private, Group &amp; Youth</p>
+      <h2><a href="/freediving">Freediving</a></h2>
+      <p class="tagline">Deep inner awareness for embodied intelligence.</p>
+      <div class="actions">
+        <a class="read-more" href="/freediving">Read more <span class="arrow" aria-hidden="true"></span></a>
+        <a class="btn" href="mailto:anamapnea@gmail.com?subject=Get%20in%20touch">Get in touch</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" data-tone="light">
+    <div class="about-grid">
+      <div class="about-figure">
+        <Image src={portrait} alt="Portrait of Róisín" widths={[400, 600, 900]} sizes="(min-width: 951px) 26vw, 320px" />
+        <h2 class="role">Freediver, Instructor &amp; Breath Coach</h2>
+      </div>
+
+      <div class="about-body">
+        <div class="about-copy">
+          <p>My name is Róisín.</p>
+          <p>
+            I’m a freediver, …. Based in Ireland. My work moves between … and is centred on
+            creating where we can be present, sensitive, creative, …
+          </p>
+          <div class="expand" id="about-more" inert>
+            <div class="expand-inner">
+              <p>More text goes here: the longer version of your story.</p>
+              <p>A second paragraph if you need one.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-actions">
+          <button type="button" class="text-toggle" aria-expanded="false" aria-controls="about-more">Read more</button>
+          <button type="button" class="btn" data-open-trainings>Trainings</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIDE IMAGE BAND -->
+  <section class="band">
+    <Image src={band} alt="Replace with description" widths={[1200, 1800, 2400]} sizes="100vw" />
+  </section>
+
+  <TrainingsPanel />
+</BaseLayout>
+
+<script>
+  const toggle = document.querySelector(".text-toggle");
+  const more = document.getElementById("about-more");
+
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "Read less" : "Read more";
+    more?.classList.toggle("open", open);
+    if (more) more.inert = !open;
+  });
+</script>
+
+<style>
+  /* HERO: height follows the screen height, so widening the window crops sideways */
+  .hero { position: relative; height: 100svh; min-height: 560px; color: #fff; overflow: hidden; }
+  .hero-panels { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; height: 100%; }
+  .panel { position: relative; overflow: hidden; }
+  .panel :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .panel-1 :global(img) { object-position: 70% 50%; }
+  .panel-2 :global(img) { object-position: 50% 50%; }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, rgb(20 38 58 / 0.45), transparent 50%),
+      linear-gradient(to bottom, rgb(20 38 58 / 0.3), transparent 25%);
+  }
+  .hero-text {
+    position: absolute;
+    z-index: 1;
+    left: clamp(1.5rem, 5vw, 5rem);
+    right: clamp(1.5rem, 5vw, 5rem);
+    bottom: clamp(2rem, 6vh, 4.5rem);
+  }
+  .hero-text h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    line-height: 1.25;
+    font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3.6rem);
+    margin: 0 0 1.25rem;
+  }
+  .hero-text h1 span { display: block; }
+  .byline { font-family: var(--font-serif); font-size: clamp(1.15rem, 1rem + 0.6vw, 1.6rem); margin: 0; }
+
+  /* SMALL SCREEN THRESHOLD: change 950px here (and in Header, TrainingsPanel) */
+  @media (max-width: 950px) {
+    .hero-panels { grid-template-columns: 1fr; }
+    .panel-2 { display: none; }
+  }
+
+  /* QUOTE: Cormorant light, centred */
+  .intro { display: flex; justify-content: center; }
+  .quote { margin: 0; text-align: center; max-width: 72vw; }
+  @media (min-width: 768px) { .quote { max-width: 56vw; } }
+  .quote p {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);   /* quote size: lower both ends for smaller */
+    line-height: 1.4;
+    text-wrap: pretty;
+    margin: 0 0 1.5rem;
+  }
+  .quote footer {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: var(--step--1);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* OFFERS */
+  .offers { display: grid; grid-template-columns: 1fr; }
+  .offer {
+    /* BLOCK HEIGHT: minimum, preferred, maximum */
+    min-height: clamp(260px, 38svh, 400px);
+    padding: 3rem var(--gutter);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+  }
+  .offer-breath { background: var(--surface); }
+  .offer-freediving { background: var(--blue); }
+
+  .offer .eyebrow {
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .offer h2 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(1.8rem, 1.3rem + 1vw, 2.8rem);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0 0 1.75rem;
+  }
+  .offer h2 a { text-decoration: none; }
+
+  /* TAGLINE: wraps again */
+  .tagline {
+    font-family: var(--font-founders);
+    font-weight: 300;
+    font-size: clamp(0.9rem, 0.8rem + 0.2vw, 1.2rem);  /* SIZE: min, flexible, max. Raise 1.2rem to go bigger */
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    max-width: 26em;   /* where it wraps: smaller = narrower lines */
+    color: var(--ink);
+    margin: 0 0 2rem;
+  }
+
+  /* SIDE BY SIDE FROM 1200px: change this one number to switch earlier or later */
+  @media (min-width: 1200px) {
+    .offers { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Read more with the button underneath, the same width as the Read more row */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: fit-content;
+    gap: 1.5rem;
+  }
+  .read-more {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 0.75rem;   /* Read more size */
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .arrow {
+    position: relative;
+    display: inline-block;
+    flex: 1;
+    min-width: 3.5rem;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.25s ease;
+  }
+  .arrow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+    transform-origin: center;
+  }
+  .read-more:hover .arrow { transform: translateX(4px); }
+
+  .offer .btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0.85rem 1rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+  }
+
+  /* ABOUT: wide = portrait left, text right; small = one narrow column */
+  .about.section { padding-block: clamp(6rem, 14vw, 12rem); }   /* space above and below */
+  .about-grid {
+    --about-w: 320px; /* small-screen column width: photo, heading and text share it */
+    display: grid;
+    grid-template-columns: clamp(240px, 24vw, 400px) minmax(0, 46rem);
+    column-gap: clamp(3rem, 8vw, 8rem);
+    align-items: center;
+    justify-content: start;
+    padding-left: clamp(2rem, 14vw, 16rem);   /* space left of the portrait */
+    padding-right: var(--gutter);
+  }
+  .about-figure :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4; /* portrait shape stays fixed; only the size changes */
+    object-fit: cover;
+  }
+  .role {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(0.85rem, 0.8rem + 0.35vw, 1.1rem);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    padding-left: 0.3em; /* balances the trailing letter-space so it sits truly centred */
+    line-height: 2;
+    text-align: center;
+    text-wrap: balance;
+    margin: 2rem 0 0;
+  }
+
+  .about-copy p {
+    font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem);
+    font-weight: 300;
+    line-height: 1.9;
+    margin: 0 0 1.75rem;
+  }
+
+  .expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s ease; }
+  .expand.open { grid-template-rows: 1fr; }
+  .expand-inner { overflow: hidden; }
+
+  .about-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .about-actions .btn {
+    padding: 0.8rem 1.75rem;   /* button size: smaller numbers = smaller button */
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: 0.25em;
+  }
+  .text-toggle {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: none;
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+    cursor: pointer;
+  }
+
+  @media (max-width: 950px) {
+    .about-grid {
+      grid-template-columns: min(100%, var(--about-w));
+      justify-content: center;
+      row-gap: 2.5rem;
+      padding-inline: var(--gutter);
+    }
+    .role { letter-spacing: 0.2em; padding-left: 0.2em; }
+  }
+
+  /* BAND */
+  .band :global(img) { width: 100%; height: clamp(260px, 50svh, 560px); object-fit: cover; }
+  /* ABOUT SPACING */
+  .about { padding-block: clamp(6rem, 14vw, 12rem); }      /* space above and below the section */
+  .about-grid { padding-left: clamp(2rem, 14vw, 16rem); }  /* space left of the portrait (wide screens) */
+
+
+  /* ABOUT: wider and larger, like Tidal */
+  .about-grid {
+    justify-content: center;
+    padding-inline: clamp(2rem, 7vw, 9rem);   /* space each side: lower = wider block */
+  }
+  @media (min-width: 951px) {
+    .about-grid {
+      grid-template-columns: clamp(260px, 25vw, 560px) minmax(0, min(52vw, 62rem));  /* portrait width, text width */
+      column-gap: clamp(3rem, 6.5vw, 9rem);
+    }
+  }
+
+  .about-copy p {
+    font-size: clamp(1rem, 0.8rem + 0.6vw, 1.2rem);   /* TEXT SIZE: raise the 1.4rem to go bigger */
+    line-height: 1.65;
+    margin: 0 0 1.6em;
+  }
+  .role {
+    font-size: clamp(1rem, 0.8rem + 0.65vw, 1.2rem);  /* HEADING under the portrait */
+    line-height: 1.8;
+
+  }
+  .about-actions .btn { font-size: 0.85rem; padding: 0.95rem 2.2rem; }
+  .text-toggle { font-size: 0.85rem; }
+
+  @media (max-width: 950px) {
+    .about-grid { padding-inline: var(--gutter); }
+  }
+
+</style>

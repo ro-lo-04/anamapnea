@@ -1,0 +1,49 @@
+---
+import "@fontsource-variable/nunito";
+import "@fontsource/hanken-grotesk/300.css";
+import "@fontsource/hanken-grotesk/400.css";
+import "@fontsource/hanken-grotesk/700.css";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/work-sans/300.css"
+import "@fontsource/hanken-grotesk/300-italic.css";
+
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Cursor from "../components/Cursor.astro";
+import ContactPopup from "../components/ContactPopup.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Anam Apnea",
+  description = "Breath coaching and freediving.", // placeholder: we'll write the real one together
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <Cursor />
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <ContactPopup />
+  </body>
+</html>

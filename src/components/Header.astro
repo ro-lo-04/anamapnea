@@ -1,0 +1,210 @@
+---
+import { Image } from "astro:assets";
+import Wordmark from "./Wordmark.astro";
+import menuImg from "../assets/images/portrait.jpg";
+
+const nav = [
+  { label: "Breath", href: "/breath" },
+  { label: "Freediving", href: "/freediving" },
+];
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Anam Apnea, home"><Wordmark /></a>
+
+  <button class="menu-toggle" aria-expanded="false" aria-controls="menu-panel">
+    <span class="dot"></span>
+    <span class="label">Menu</span>
+  </button>
+</header>
+
+<div id="menu-panel" class="menu" aria-hidden="true">
+  <div class="menu-image">
+    <Image src={menuImg} alt="" widths={[600, 900]} sizes="40vw" />
+  </div>
+  <nav class="menu-links" aria-label="Main">
+    <ul>
+      {nav.map((item) => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <a class="menu-contact" href="/#contact">Contact</a>
+</div>
+
+<script>
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  const menu = document.getElementById("menu-panel");
+  const label = toggle?.querySelector(".label");
+
+  function setOpen(open) {
+    if (!toggle || !menu || !label) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("open", open);
+    menu.setAttribute("aria-hidden", String(!open));
+    document.documentElement.classList.toggle("menu-open", open);
+    label.textContent = open ? "Close" : "Menu";
+  }
+
+  toggle?.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+
+  // Dark header text while the header sits over a light section
+  const lightSections = document.querySelectorAll('[data-tone="light"]');
+  function updateTone() {
+    const y = 40;
+    let onLight = false;
+    lightSections.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top <= y && r.bottom >= y) onLight = true;
+    });
+    header?.classList.toggle("on-light", onLight);
+  }
+  window.addEventListener("scroll", updateTone, { passive: true });
+  updateTone();
+    // Wordmark: show the contact popup when people head back to the home page
+  const brand = document.querySelector(".site-header .brand");
+  brand?.addEventListener("click", (e) => {
+    setOpen(false);
+    if (location.pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.dispatchEvent(new Event("show-contact"));
+    } else {
+      try { sessionStorage.setItem("anam-show-contact", "1"); } catch {}
+    }
+  });
+</script>
+
+<style is:global>
+  .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.5rem var(--gutter);
+    color: var(--bg);
+    transition: color 0.3s ease;
+    pointer-events: none;
+  }
+  .site-header.on-light { color: var(--ink); }
+  .site-header .brand,
+  .site-header .menu-toggle { pointer-events: auto; }
+  .site-header .brand {
+    --wm-size: clamp(1.4rem, 1rem + 1.2vw, 2rem);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .site-header .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    position: fixed;
+    top: 1.5rem;
+    right: var(--gutter);
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-size: var(--step--1);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .site-header .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+  /* With the menu open: logo dark on the light half, Close stays white */
+  html.menu-open .site-header { color: #fff; }
+  html.menu-open .site-header .brand { color: var(--ink); }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s ease, visibility 0.45s;
+  }
+  .menu.open { opacity: 1; visibility: visible; }
+
+  .menu .menu-image {
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem var(--gutter);
+  }
+  .menu .menu-image img {
+    width: min(60%, 420px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  /* Links: centred vertically, right-aligned, large */
+  .menu .menu-links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 6rem var(--gutter);
+    color: #fff;
+    text-align: right;
+    background:
+      radial-gradient(circle at 75% 85%, #5aaec6 0, transparent 55%),
+      radial-gradient(circle at 20% 15%, #0f2236 0, transparent 60%),
+      var(--navy);
+  }
+  .menu .menu-links ul { list-style: none; margin: 0; padding: 0; }
+  .menu .menu-links li { margin-bottom: 2.25rem; }
+  .menu .menu-links li:last-child { margin-bottom: 0; }
+  .menu .menu-links a {
+    font-size: clamp(1.15rem, 1rem + 0.9vw, 1.75rem);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .menu .menu-links a:hover { opacity: 0.7; }
+
+  .menu .menu-contact {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 2.5rem;
+    font-size: var(--step--1);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  /* SMALL SCREEN THRESHOLD: change 950px here (and in index.astro) */
+  @media (max-width: 950px) {
+    .menu { grid-template-columns: 1fr; }
+    .menu .menu-image { display: none; }
+    .menu .menu-links {
+      align-items: flex-start;
+      justify-content: flex-start;
+      text-align: left;
+      padding-top: 32svh;
+    }
+    .menu .menu-contact { color: #fff; }
+    html.menu-open .site-header .brand { color: #fff; }
+  }
+
+  html.menu-open { overflow: hidden; }
+</style>

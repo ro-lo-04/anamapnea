@@ -1,0 +1,80 @@
+<div id="contact-popup" class="cp" role="dialog" aria-label="Contact" aria-hidden="true" inert>
+  <div class="cp-head">
+    <p class="cp-title">Contact me for enquiries</p>
+    <button class="cp-close" type="button" aria-label="Close">×</button>
+  </div>
+  <ul>
+    <li><a href="tel:+353838708869">+353 83 870 8869</a></li>
+    <li><a href="mailto:anamapnea@gmail.com">anamapnea@gmail.com</a></li>
+    <li><a href="https://instagram.com/anamapnea" target="_blank" rel="noopener">@anamapnea</a></li>
+  </ul>
+</div>
+
+<script>
+  const popup = document.getElementById("contact-popup");
+
+  function setPopup(open: boolean) {
+    if (!popup) return;
+    popup.classList.toggle("open", open);
+    popup.setAttribute("aria-hidden", String(!open));
+    (popup as HTMLElement).inert = !open;
+  }
+
+  document.addEventListener("show-contact", () => setPopup(true));
+  popup?.querySelector(".cp-close")?.addEventListener("click", () => setPopup(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setPopup(false);
+  });
+
+  // Arriving on the home page via the wordmark from another page
+  try {
+    if (sessionStorage.getItem("anam-show-contact")) {
+      sessionStorage.removeItem("anam-show-contact");
+      setTimeout(() => setPopup(true), 500);
+    }
+  } catch {}
+</script>
+
+<style>
+  .cp {
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 130;
+    width: min(calc(100vw - 2.5rem), 20rem);   /* popup width */
+    padding: 0.4rem 1.25rem 0.4rem;
+    background: rgb(52 56 61 / 0.96);
+    color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+  }
+  .cp.open { opacity: 1; visibility: visible; transform: none; }
+
+  .cp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.1rem; }
+  .cp-title {
+    margin: 0;
+    font-family: var(--font-founders);
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.22em;
+    line-height: 1.9;
+    text-transform: uppercase;
+  }
+  .cp-close { background: none; border: 0; padding: 0; color: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+
+  .cp ul { list-style: none; margin: 0; padding: 0; }
+  .cp li { margin-bottom: 0.5rem; }
+  .cp li:last-child { margin-bottom: 0; }
+  .cp a {
+    font-family: var(--font-founders);
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.025em;
+    text-decoration: none;
+  }
+  .cp a:hover { opacity: 0.7; }
+    /* hide on small screens */
+  @media (max-width: 950px) { .cp { display: none; } }
+</style>
