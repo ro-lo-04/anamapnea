@@ -1,9 +1,9 @@
 ---
-interface Props { cite?: string; color?: string }
-const { cite, color = "#6f97ad" } = Astro.props; // band colour: change per page if you like
+interface Props { cite?: string; color?: string; ink?: string }
+const { cite, color = "#6f97ad", ink = "#fff" } = Astro.props; // color = band, ink = text colour
 ---
 
-<section class="quote-band" style={`--band:${color}`}>
+<section class="quote-band" style={`--band:${color}; --q-ink:${ink}`}>
   <blockquote>
     <p><slot /></p>
     {cite && <footer>{cite}</footer>}
@@ -13,9 +13,8 @@ const { cite, color = "#6f97ad" } = Astro.props; // band colour: change per page
 <style>
   .quote-band {
     background-color: var(--band);
-    /* subtle grain like Tidal: delete the next line if you don't want it */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    color: #fff;
+    color: var(--q-ink);
     display: flex;
     justify-content: center;
     padding: 10rem var(--gutter);

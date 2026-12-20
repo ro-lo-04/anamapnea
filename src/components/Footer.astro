@@ -1,34 +1,209 @@
-<footer id="contact" class="footer">
-  <p class="title">Breath and Freediving</p>
-  <ul class="details">
-    <li><a href="mailto:anamapnea@gmail.com">anamapnea@gmail.com</a></li>
-    <li><a href="https://instagram.com/anamapnea" target="_blank" rel="noopener">@anamapnea</a></li>
-    <li><a href="tel:+353838708869">+353 83 870 8869</a></li>
-  </ul>
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/images/DSC_2535.jpg";
+
+// Keep in step with the menu. Add Immersions here when it exists.
+const nav = [
+  { label: "Breath", href: "/breath" },
+  { label: "Freediving", href: "/freediving" },
+];
+
+// Edit these. Leave href as "" for a name with no link.
+const credits = [
+  {
+    role: "Photography",
+    people: [
+      { name: "Photographer name", href: "" },
+      { name: "@their_instagram", href: "https://instagram.com/their_instagram" },
+    ],
+  },
+];
+---
+
+<footer id="contact" class="footer" data-tone="light">
+  <div class="left">
+    <nav class="links" aria-label="Footer">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="contact">
+      <p class="title">Breath and Freediving</p>
+      <a href="mailto:anamapnea@gmail.com">anamapnea@gmail.com</a>
+      <a href="https://instagram.com/anamapnea" target="_blank" rel="noopener">@anamapnea</a>
+    </div>
+  </div>
+
+  <a class="phone" href="tel:+353838708869">+353 83 870 8869</a>
+
+  <div class="portrait-col">
+    <div class="portrait">
+      <Image
+        src={portrait}
+        alt="Replace with a description of the photo"
+        widths={[300, 450, 600]}
+        sizes="260px"
+      />
+    </div>
+    <button class="credits-btn" type="button" data-open-credits>Credits</button>
+  </div>
 </footer>
+
+<dialog id="credits-dialog" class="credits">
+  <div class="box">
+    <button class="close" type="button" data-close-credits>Close</button>
+    <h2>Credits</h2>
+    {credits.map((group) => (
+      <div class="group">
+        <p class="role">{group.role}</p>
+        {group.people.map((p) =>
+          p.href ? (
+            <a href={p.href} target="_blank" rel="noopener">{p.name}</a>
+          ) : (
+            <span>{p.name}</span>
+          )
+        )}
+      </div>
+    ))}
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.getElementById("credits-dialog") as HTMLDialogElement | null;
+  document.querySelectorAll("[data-open-credits]").forEach((b) =>
+    b.addEventListener("click", () => dlg?.showModal())
+  );
+  document.querySelectorAll("[data-close-credits]").forEach((b) =>
+    b.addEventListener("click", () => dlg?.close())
+  );
+  dlg?.addEventListener("click", (e) => {
+    if (e.target === dlg) dlg.close(); // click on the dark backdrop
+  });
+</script>
 
 <style>
   .footer {
-    background: var(--navy);
-    color: var(--bg);
-    padding: clamp(4rem, 10vw, 7rem) var(--gutter) 3rem;
-    text-align: left;
+    --fs-main: clamp(0.95rem, 0.5rem + 0.65vw, 1.3rem);
+    --fs-small: clamp(0.65rem, 0.4rem + 0.45vw, 0.95rem);
+
+    background: #e4e6e8;
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+    /* top | sides | bottom */
+    padding: clamp(7.5rem, 5rem + 5vw, 11rem) clamp(1.5rem, 4.2vw, 5rem) clamp(3.5rem, 5vw, 5rem);
     font-weight: 300;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: stretch;
   }
+
+  .left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4rem;
+  }
+
+  .links { display: flex; flex-direction: column; gap: 1.1em; font-size: var(--fs-main); }
+  .links a {
+    font-size: 1em;
+    line-height: 1.5;
+    letter-spacing: 0.25em;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .contact { display: flex; flex-direction: column; gap: 0.9em; font-size: var(--fs-small); }
   .title {
+    margin: 0 0 0.3rem;
     font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-main);
+    line-height: 1.5;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .contact a, .phone, .credits-btn {
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    letter-spacing: 0.25em;
+    text-decoration: none;
+    color: inherit;
+  }
+  .phone { align-self: end; }
+
+  .links a:hover, .contact a:hover, .phone:hover, .credits-btn:hover { opacity: 0.7; }
+
+  .portrait-col { display: flex; flex-direction: column; align-items: flex-end; }
+  .portrait { width: clamp(14.4rem, 13vw, 16rem); max-width: 100%; }
+  .portrait :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    /* filter: grayscale(1);   remove the /* and */ for black and white */
+  }
+  .credits-btn {
+    margin-top: 1.1rem;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
     font-weight: 300;
     text-transform: uppercase;
-    letter-spacing: 0.3em;
-    font-size: var(--step-0);
+    cursor: pointer;
+  }
+
+  /* Credits pop-up */
+  .credits {
+    border: 0;
+    padding: 0;
+    background: #e6e5e1;
+    color: var(--ink);
+    width: min(34rem, calc(100vw - 2.5rem));
+  }
+  .credits::backdrop { background: rgba(20, 20, 22, 0.78); cursor: default; }
+  .credits, .credits * { cursor: default !important; }
+  .credits button, .credits a { cursor: pointer !important; }
+  .credits .box { position: relative; padding: clamp(2.5rem, 5vw, 3.75rem); }
+  .credits .close {
+    position: absolute;
+    top: 1.75rem;
+    right: 1.75rem;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: inherit;
+    cursor: pointer;
+  }
+  .credits h2 {
     margin: 0 0 2.5rem;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 1.5rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
   }
-  .details { list-style: none; margin: 0; padding: 0; }
-  .details li { margin-bottom: 1rem; }
-  .details a {
-    text-decoration: none;
-    font-size: var(--step-0);
-    letter-spacing: 0.15em;
+  .credits .group { margin-bottom: 1.75rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  .credits .role {
+    margin: 0 0 0.4rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
   }
-  .details a:hover { opacity: 0.7; }
+  .credits a, .credits span { font-size: 1rem; font-weight: 300; color: inherit; }
+  .credits a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Stacks below 60% width, like Tidal */
+  @media (max-width: 1040px) {
+    .footer { grid-template-columns: 1fr; row-gap: 2.5rem; }
+    .left { gap: 3.5rem; }
+    .phone { align-self: start; }
+    .portrait-col { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+    .credits-btn { margin-top: 0; }
+  }
 </style>

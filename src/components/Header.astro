@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Wordmark from "./Wordmark.astro";
+import MenuGlow from "./MenuGlow.astro";
 import menuImg from "../assets/images/portrait.jpg";
 
 const nav = [
@@ -23,6 +24,7 @@ const nav = [
     <Image src={menuImg} alt="" widths={[600, 900]} sizes="40vw" />
   </div>
   <nav class="menu-links" aria-label="Main">
+    <MenuGlow />
     <ul>
       {nav.map((item) => (
         <li><a href={item.href}>{item.label}</a></li>
@@ -68,7 +70,50 @@ const nav = [
   }
   window.addEventListener("scroll", updateTone, { passive: true });
   updateTone();
-    // Wordmark: show the contact popup when people head back to the home page
+
+  // Keep the same place on the page when the window is resized
+  const blocks = Array.from(document.querySelectorAll("section, footer"));
+  let anchor = null;
+  let resizing = false;
+  let resizeTimer;
+
+  function maxScroll() {
+    return document.documentElement.scrollHeight - window.innerHeight;
+  }
+  function saveAnchor() {
+    for (const el of blocks) {
+      const r = el.getBoundingClientRect();
+      if (r.top <= 0 && r.bottom > 0) {
+        anchor = { el, frac: -r.top / r.height };
+        return;
+      }
+    }
+    const max = maxScroll();
+    anchor = { el: null, frac: max > 0 ? window.scrollY / max : 0 };
+  }
+  function restoreAnchor() {
+    if (!anchor) return;
+    let top;
+    if (anchor.el) {
+      const r = anchor.el.getBoundingClientRect();
+      top = window.scrollY + r.top + anchor.frac * r.height;
+    } else {
+      top = anchor.frac * maxScroll();
+    }
+    window.scrollTo({ top, behavior: "instant" });
+  }
+  window.addEventListener("scroll", () => { if (!resizing) saveAnchor(); }, { passive: true });
+  window.addEventListener("load", saveAnchor);
+  window.addEventListener("resize", () => {
+    resizing = true;
+    restoreAnchor();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { resizing = false; saveAnchor(); }, 200);
+  });
+  saveAnchor();
+
+  // Wordmark: show the contact popup when people head back to the home page //  
+  
   const brand = document.querySelector(".site-header .brand");
   brand?.addEventListener("click", (e) => {
     setOpen(false);
@@ -119,8 +164,8 @@ const nav = [
     padding: 0;
     color: inherit;
     font: inherit;
-    font-size: var(--step--1);
-    letter-spacing: 0.3em;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
     text-transform: uppercase;
     cursor: pointer;
   }
@@ -155,8 +200,12 @@ const nav = [
     object-fit: cover;
   }
 
-  /* Links: centred vertically, right-aligned, large */
+  /* Links: centred vertically, right-aligned, large, over the moving glow */
   .menu .menu-links {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #0d2a4d;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -164,16 +213,13 @@ const nav = [
     padding: 6rem var(--gutter);
     color: #fff;
     text-align: right;
-    background:
-      radial-gradient(circle at 75% 85%, #5aaec6 0, transparent 55%),
-      radial-gradient(circle at 20% 15%, #0f2236 0, transparent 60%),
-      var(--navy);
+    background: var(--navy);
   }
-  .menu .menu-links ul { list-style: none; margin: 0; padding: 0; }
-  .menu .menu-links li { margin-bottom: 2.25rem; }
+  .menu .menu-links ul { list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; }
+  .menu .menu-links li { margin-bottom: 1.75rem; }
   .menu .menu-links li:last-child { margin-bottom: 0; }
   .menu .menu-links a {
-    font-size: clamp(1.15rem, 1rem + 0.9vw, 1.75rem);
+    font-size: clamp(0.95rem, 0.85rem + 0.6vw, 1.3rem);
     font-weight: 300;
     letter-spacing: 0.3em;
     text-transform: uppercase;
@@ -183,13 +229,13 @@ const nav = [
 
   .menu .menu-contact {
     position: absolute;
-    left: var(--gutter);
+    right: var(--gutter);
     bottom: 2.5rem;
     font-size: var(--step--1);
     letter-spacing: 0.3em;
     text-transform: uppercase;
     text-decoration: none;
-    color: var(--ink);
+    color: #fff;
   }
 
   /* SMALL SCREEN THRESHOLD: change 950px here (and in index.astro) */

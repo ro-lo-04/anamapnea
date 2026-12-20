@@ -1,0 +1,326 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Quote from "../components/Quote.astro";
+import TrainingsPanel from "../components/TrainingsPanel.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+
+// Stand-ins: swap for your two photos later
+import imgLeft from "../assets/images/offer-breath.jpg";
+import imgRight from "../assets/images/offer-freediving.jpg";
+
+const mail = "mailto:anamapnea@gmail.com?subject=Freediving%20enquiry";
+
+const topics = [
+  { title: "Somatics", text: "Gentle movement with the breath to release tension, and to listen to what your body is telling you" },
+  { title: "Relational", text: "Leaning into and learning in connection." },
+  { title: "Safety & Trust", text: "Safety underpins everything. We progress at a pace that feels steady and well supported." },
+  { title: "Agency & Honesty", text: "You lead. We work with what is true for you, with no pressure to perform." },
+];
+
+// bar colours for "Ways to learn with me", light to dark (all darker than --tint)
+const shades = ["#d2dfe8","#c6d6e2","#bacedc","#aec5d6","#a2bcd0","#96b3c9"];
+
+const ways = [
+  { label: "Private", text: "One-to-one sessions, in the water or online, shaped around you and your pace." },
+  { label: "Family & Youth", text: "Learning together, across ages, with the ocean as the classroom." },
+  { label: "On board", text: "Sessions from your yacht, in quiet bays. Unhurried, private and entirely yours." },
+  { label: "Courses", text: "Certified AIDA and Molchanovs courses, taught at a steady, supported pace." },
+  { label: "Coaching", text: "Ongoing guidance, in person or online, as your breath and confidence grow." },
+];
+
+// Placeholder answers: replace with your own wording
+const faqs = [
+  { q: "Do I need any experience?", a: "No. We start from where you are, at a pace that feels steady and well supported." },
+  { q: "Can sessions take place on my yacht?", a: "Yes, please get in touch and we'll talk through what suits you and where you are." },
+  { q: "Can children and families join?", a: "Yes. Family and youth sessions are tailored to the ages and confidence of everyone taking part." },
+  { q: "Where do you teach?", a: "I'm based in Ireland and Europe, and can work with you anywhere in the world." },
+];
+---
+
+<BaseLayout
+  title="Freediving | Anam Apnea"
+  description="Freediving with Róisín Loughnane: private, family, group and youth sessions, and AIDA and Molchanovs courses, based in Ireland and Europe and available worldwide."
+>
+  <div class="page">
+
+    <!-- BLOCK 1 -->
+    <section class="intro" data-tone="light">
+      <div class="title">
+        <div class="block" aria-hidden="true"></div>
+        <div>
+          <h1>Freediving</h1>
+          <p class="sub">Building inner awareness for embodied intelligence.</p>
+        </div>
+      </div>
+
+      <div class="intro-grid">
+        <div class="intro-text">
+          <p class="lead">Connect to your deeper self in nature.</p>
+          <p class="body">A practice of true presence and self awareness. I teach AIDA &amp; Molchanovs courses.</p>
+          <a class="btn cta" href={mail}>Get in touch</a>
+        </div>
+
+        <aside class="details">
+          <h2>Details</h2>
+          <p>Format: Private, Family, Group &amp; Youth</p>
+          <p>Based in: Ireland &amp; Europe</p>
+          <p>Delivery: Global</p>
+          <p>Contact: anamapnea@gmail.com</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BLOCK 2 -->
+    <Quote cite="Natalia Molchanova" color="#4a7ca6">“Freediving is not only a sport, it's a way to understand who we are.”</Quote>
+
+    <!-- BLOCK 3: placeholders -->
+    <section class="diptych">
+      <Image src={imgLeft} alt="Roisin with camera in water column" widths={[600, 800, 1400]} sizes="50vw" />
+      <Image src={imgRight} alt="Roisin with camera on sandy bottom of sea" widths={[600, 800, 1400]} sizes="50vw" />
+    </section>
+
+    <!-- BLOCK 4 -->
+    <section class="approach" data-tone="light">
+      <h2 class="h">Approach</h2>
+      <p class="italic">Freediving is a beautiful practice in which you can develop trust, focus, confidence and deepened embodied intelligence.</p>
+      <button type="button" class="btn cta" data-open-trainings>Background &amp; training</button>
+
+      <div class="arows">
+        {topics.map((t) => (
+          <div class="arow">
+            <div class="alabel"><span class="rule"></span><h3>{t.title}</h3></div>
+            <p>{t.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- BLOCK 5 -->
+    <section class="how" data-tone="light">
+      <div class="how-head">
+        <h2 class="h">Ways to learn with me</h2>
+        <p class="italic">Every journey begins differently. Choose how you would like to start.</p>
+      </div>
+      <ol class="steps">
+        {ways.map((w, i) => (
+          <li style={`--shade:${shades[i]}`}>
+            <div class="bar">{w.label}</div>
+            <span class="rule"></span>
+            <div class="stext">{w.text}</div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- QUESTIONS -->
+    <FaqBlock items={faqs} image={imgRight} />
+
+  </div>
+  <TrainingsPanel />
+</BaseLayout>
+
+<style>
+  .page {
+    --pad: max(6.6vw, calc((100vw - 82.5rem) / 2));  /* side margin of the top block */
+    --split: calc(34.6vw + 3rem);                     /* where the right-hand column starts */
+    --body: 1rem;                                     /* body text size */
+    --h: 3rem;                                        /* big heading size (Approach etc.) */
+    --block: #4a7ca6;
+    --tint: #e8eef3;
+    --light: #eff3f6;                                /* colour block beside the heading, same as the quote band */
+    --box: #fbfcfc;                                   /* lighter Details box */
+    --rule: rgb(38 41 46 / 0.45);                     /* thin lines */
+  }
+
+  /* shared pieces */
+  .h {
+    font-family: var(--font-founders);
+    font-weight: 300;
+    font-size: var(--h);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0 0 2.5rem;
+  }
+  .italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.5rem;
+    line-height: 1.65;
+    max-width: 50rem;
+    margin: 0 0 2.5rem;
+  }
+  .approach .italic, .how-head .italic { font-size: 1.25rem; }
+  .cta {
+    min-width: 15.25rem;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 0.95rem;
+    letter-spacing: 0.35em;
+    text-align: center;
+  }
+  .approach .btn { background: transparent; color: inherit; cursor: pointer; }
+
+  /* BLOCK 1 */
+  .intro { background: var(--bg); padding: 12rem 0 7rem; }
+  .title { display: flex; align-items: flex-start; gap: 3rem; }
+  .block { flex: none; width: 4.6rem; height: 5rem; margin-top: 0.4rem; background: var(--block); }
+  .title h1 {
+    font-family: var(--font-founders);
+    font-weight: 400;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .sub {
+    font-family: var(--font-founders);
+    font-weight: 300;
+    font-size: 1.1rem;
+    letter-spacing: 0.22em;
+    line-height: 1.7;
+    text-transform: uppercase;
+    max-width: 72rem;
+    margin: 1.4rem 0 0;
+    padding-right: var(--gutter);
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    column-gap: 4rem;
+    align-items: end;
+    padding-inline: var(--pad);
+    margin-top: 6rem;
+  }
+  .intro-text { max-width: 36rem; }
+  .lead {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin: 0 0 1.5rem;
+  }
+  .body { font-weight: 300; font-size: var(--body); line-height: 1.75; margin: 0 0 2.5rem; }
+  .details { background: var(--box); padding: 2.5rem; }
+  .details h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0 0 1.75rem;
+  }
+  .details p { font-weight: 300; font-size: var(--body); line-height: 1.6; margin: 0 0 0.35rem; }
+  .details p:last-child { margin-bottom: 0; }
+
+  /* BLOCK 3 */
+  .diptych { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .diptych :global(img) {
+    width: 100%;
+    height: 85svh;
+    min-height: 440px;
+    object-fit: cover;
+  }
+
+  /* BLOCK 4 */
+  .approach { background: var(--tint); padding: 8rem 6.6vw; }
+  .arows { margin-top: 5rem; display: grid; row-gap: 3rem; }
+  .arow {
+    display: grid;
+    grid-template-columns: 28vw minmax(0, 40rem);
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .alabel { display: flex; align-items: flex-start; gap: 2rem; }
+  .alabel .rule { flex: 1 1 0; min-width: 2rem; height: 1px; background: var(--rule); margin-top: 0.72rem; }
+  .alabel h3 {
+    font-family: var(--font);
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.32em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    text-align: right;
+    margin: 0;
+  }
+  .arow p { font-weight: 300; font-size: 1.125rem; line-height: 1.7; margin: 0; }
+
+  /* BLOCK 5 */
+  .how { background: var(--bg); padding: 8rem 0 10rem; }
+  .how-head { padding: 0 var(--gutter) 0 var(--split); margin-bottom: 4.5rem; }
+  .how-head .h { margin-bottom: 1.5rem; }
+  .how-head .italic { margin-bottom: 0; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .steps li {
+    display: grid;
+    grid-template-columns: var(--split) auto minmax(0, 38rem);
+    justify-content: start;
+    align-items: center;
+    min-height: 5rem;
+  }
+  .bar {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: right;
+    padding: 0.75rem 2.25rem 0.75rem 1rem;
+    background: var(--shade);
+    font-weight: 300;
+    font-size: 0.95rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+  }
+  .steps .rule { width: 4rem; height: 1px; background: var(--rule); margin-inline: 2.5rem 3rem; }
+  .stext { font-weight: 300; font-size: 1.125rem; line-height: 1.6; padding-right: var(--gutter); }
+
+  /* 60% of your screen: Details box drops below the text */
+  @media (max-width: 1040px) {
+    .intro-grid { grid-template-columns: 1fr; row-gap: 3rem; align-items: start; }
+    .details { width: 100%; }
+  }
+
+  /* keeps the longer Approach labels on two lines at mid widths */
+  @media (max-width: 1100px) {
+    .alabel h3 { letter-spacing: 0.2em; }
+    .arow { grid-template-columns: 34vw minmax(0, 40rem); }
+  }
+
+  /* 45% of your screen: one step down in size, and one photo only */
+  @media (max-width: 780px) {
+    .page { --h: 2.25rem; }
+    .intro { padding: 8.5rem 0 5rem; }
+    .title { gap: 1.5rem; }
+    .block { width: 2.75rem; height: 3rem; }
+    .title h1 { font-size: 1.85rem; }
+    .sub { font-size: 0.9rem; line-height: 1.6; margin-top: 1.1rem; }
+    .intro-grid { padding-inline: 1.75rem; margin-top: 3rem; }
+    .body { margin-bottom: 2rem; }
+    .cta { min-width: 12rem; padding: 0.85rem 2rem; font-size: 0.85rem; letter-spacing: 0.3em; }
+    .lead { font-size: 1rem; }
+    .details { padding: 2rem; }
+    .italic { font-size: 1.2rem; }
+    .approach .italic, .how-head .italic { font-size: 1.1rem; }
+
+    .diptych { grid-template-columns: 1fr; }
+    .diptych :global(img:nth-child(2)) { display: none; }
+    .diptych :global(img) { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
+  }
+
+  /* phones */
+  @media (max-width: 700px) {
+    .approach { padding-inline: var(--gutter); }
+    .arow { grid-template-columns: 1fr; row-gap: 0.6rem; }
+    .alabel { justify-content: flex-start; }
+    .alabel .rule { display: none; }
+    .alabel h3 { text-align: left; }
+    .how-head { padding-left: var(--gutter); }
+    .steps li { grid-template-columns: 1fr; }
+    .bar { width: 82%; justify-content: flex-start; text-align: left; padding-left: var(--gutter); min-height: 4rem; }
+    .steps .rule { display: none; }
+    .stext { padding: 0.9rem var(--gutter) 0.5rem; }
+  }
+</style>

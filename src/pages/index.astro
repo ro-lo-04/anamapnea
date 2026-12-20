@@ -4,7 +4,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import TrainingsPanel from "../components/TrainingsPanel.astro";
 
 import heroLeft from "../assets/images/hero.jpg";
-import heroRight from "../assets/images/band.jpg"; // stand-in: swap for a second vertical photo later
 import portrait from "../assets/images/portrait.jpg";
 import band from "../assets/images/band.jpg";
 ---
@@ -14,10 +13,7 @@ import band from "../assets/images/band.jpg";
   <section class="hero">
     <div class="hero-panels">
       <div class="panel panel-1">
-        <Image src={heroLeft} alt="Replace with a description of the photo" widths={[800, 1200, 1600]} sizes="(min-width: 951px) 50vw, 100vw" loading="eager" />
-      </div>
-      <div class="panel panel-2">
-        <Image src={heroRight} alt="Replace with a description of the photo" widths={[800, 1200, 1600]} sizes="50vw" loading="eager" />
+        <Image src={heroLeft} alt="Replace with a description of the photo" widths={[800, 1200, 1600, 2400]} sizes="100vw" loading="eager" />
       </div>
     </div>
     <div class="hero-text">
@@ -41,12 +37,14 @@ import band from "../assets/images/band.jpg";
       <h2><a href="/breath">Breath Coaching</a></h2>
       <p class="tagline">Cultivating inner peace, freedom and resilience using the breath.</p>
       <div class="actions">
-        <a class="read-more" href="/breath">Read more<span class="arrow" aria-hidden="true"></span></a>
+        <a class="read-more" href="/breath">Read mo
+        <span class="arrow" aria-hidden="true"></span></a>
         <a class="btn" href="mailto:anamapnea@gmail.com?subject=Get%20in%20touch">Get in touch</a>
       </div>
     </article>
 
     <article class="offer offer-freediving">
+      
       <p class="eyebrow">Private, Group &amp; Youth</p>
       <h2><a href="/freediving">Freediving</a></h2>
       <p class="tagline">Deep inner awareness for embodied intelligence.</p>
@@ -112,11 +110,8 @@ import band from "../assets/images/band.jpg";
 <style>
   /* HERO: height follows the screen height, so widening the window crops sideways */
   .hero { position: relative; height: 100svh; min-height: 560px; color: #fff; overflow: hidden; }
-  .hero-panels { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; height: 100%; }
-  .panel { position: relative; overflow: hidden; }
-  .panel :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-panels { display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr; height: 100%; }  .panel :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .panel-1 :global(img) { object-position: 70% 50%; }
-  .panel-2 :global(img) { object-position: 50% 50%; }
   .hero::after {
     content: "";
     position: absolute;
@@ -145,11 +140,6 @@ import band from "../assets/images/band.jpg";
   .hero-text h1 span { display: block; }
   .byline { font-family: var(--font-serif); font-size: clamp(1.15rem, 1rem + 0.6vw, 1.6rem); margin: 0; }
 
-  /* SMALL SCREEN THRESHOLD: change 950px here (and in Header, TrainingsPanel) */
-  @media (max-width: 950px) {
-    .hero-panels { grid-template-columns: 1fr; }
-    .panel-2 { display: none; }
-  }
 
   /* QUOTE: Cormorant light, centred */
   .intro { display: flex; justify-content: center; }
@@ -162,6 +152,7 @@ import band from "../assets/images/band.jpg";
     line-height: 1.4;
     text-wrap: pretty;
     margin: 0 0 1.5rem;
+
   }
   .quote footer {
     font-family: var(--font-display);
@@ -184,8 +175,13 @@ import band from "../assets/images/band.jpg";
     justify-content: center;
     text-align: left;
   }
-  .offer-breath { background: var(--surface); }
-  .offer-freediving { background: var(--blue); }
+  .offer-breath { background: #b9d3d8 !important; }      /* lighter sage */
+  .offer-freediving { background: #8aadca !important; }  /* lighter steel blue */
+
+  .offer-breath, .offer-freediving {
+    min-height: 40vw;
+    padding: clamp(3rem, 5vw, 6rem) clamp(1.5rem, 3.2vw, 5rem);
+  }
 
   .offer .eyebrow {
     font-family: var(--font-display);
@@ -220,7 +216,7 @@ import band from "../assets/images/band.jpg";
   }
 
   /* SIDE BY SIDE FROM 1200px: change this one number to switch earlier or later */
-  @media (min-width: 1200px) {
+  @media (min-width: 1000px) {
     .offers { grid-template-columns: 1fr 1fr; }
   }
 
@@ -377,7 +373,7 @@ import band from "../assets/images/band.jpg";
   }
 
   .about-copy p {
-    font-size: clamp(1rem, 0.8rem + 0.6vw, 1.2rem);   /* TEXT SIZE: raise the 1.4rem to go bigger */
+    font-size: clamp(1rem, 0.8rem + 0.6vw, 1rem);   /* TEXT SIZE: raise the 1.4rem to go bigger */
     line-height: 1.65;
     margin: 0 0 1.6em;
   }

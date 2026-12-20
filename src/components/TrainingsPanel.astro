@@ -1,3 +1,7 @@
+---
+import { trainings } from "../data/trainings";
+---
+
 <div class="tp-backdrop" data-tp-close></div>
 
 <aside id="trainings-panel" class="tp" aria-hidden="true" aria-label="Trainings" inert>
@@ -10,27 +14,24 @@
   </div>
 
   <div class="tp-content">
-    <h2>Trainings</h2>
+    <h2>Training &amp; qualifications</h2>
 
     <div class="trainings-list">
-      <ul>
-        <li>
-          Qualification name
-          <span>Organisation, location, 2024–2026</span>
+      {trainings.map((g) => (
+        <section class="tgroup">
+          <h3>{g.group}</h3>
           <ul>
-            <li>A detail line, such as a project or hours of practice</li>
-            <li>Another detail line</li>
+            {g.items.map((it) => (
+              <li>
+                {it.url
+                  ? <a href={it.url} target="_blank" rel="noreferrer">{it.title}</a>
+                  : it.title}
+                <span>{it.meta}</span>
+              </li>
+            ))}
           </ul>
-        </li>
-        <li>
-          <a href="https://example.com" target="_blank" rel="noreferrer">Linked course name</a> 100H training
-          <span>Location, month year</span>
-        </li>
-        <li>
-          Course name with <a href="https://example.com" target="_blank" rel="noreferrer">Teacher name</a>
-          <span>Location, year</span>
-        </li>
-      </ul>
+        </section>
+      ))}
     </div>
   </div>
 </aside>
@@ -155,13 +156,19 @@
     line-height: 1.65;
   }
   .trainings-list ul { list-style: none; margin: 0; padding: 0; }
-  .trainings-list > ul > li { margin-bottom: 1.5rem; }
-  .trainings-list ul ul {
-    list-style: circle;
-    padding-left: 1.5rem;
-    margin: 0.75rem 0 0;
+  .trainings-list li { margin-bottom: 1.5rem; }
+  .trainings-list li:last-child { margin-bottom: 0; }
+  .tgroup { margin-bottom: 3rem; }
+  .tgroup:last-child { margin-bottom: 0; }
+  .trainings-list h3 {
+    font-family: var(--font);
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin: 0 0 1.25rem;
   }
-  .trainings-list ul ul li { margin-bottom: 0.75rem; }
   .trainings-list span {
     display: block;
     font-size: 0.8em;
