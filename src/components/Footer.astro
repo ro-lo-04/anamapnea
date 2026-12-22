@@ -13,8 +13,9 @@ const credits = [
   {
     role: "Photography",
     people: [
-      { name: "Photographer name", href: "" },
-      { name: "@their_instagram", href: "https://instagram.com/their_instagram" },
+      { name: "Federico Buzzoni", href: "https://www.instagram.com/fed.under.water/" },
+      { name: "Sarah Gur", href: "https://www.instagram.com/sarah.g.tur/" },
+      { name: "Allie Reilly", href: "https://www.instagram.com/samudraflow/?hl=en" },
     ],
   },
 ];
@@ -154,27 +155,31 @@ const credits = [
     cursor: pointer;
   }
 
-  /* Credits pop-up */
+  /* Credits pop-up, sized to Tidal */
   .credits {
     border: 0;
     padding: 0;
     background: #e6e5e1;
     color: var(--ink);
-    width: min(34rem, calc(100vw - 2.5rem));
+    width: min(32.5rem, calc(100vw - 2.5rem));
   }
   .credits::backdrop { background: rgba(20, 20, 22, 0.78); cursor: default; }
   .credits, .credits * { cursor: default !important; }
   .credits button, .credits a { cursor: pointer !important; }
-  .credits .box { position: relative; padding: clamp(2.5rem, 5vw, 3.75rem); }
+
+  .credits .box {
+    position: relative;
+    padding: 2.75rem clamp(1.75rem, 5vw, 2.25rem) 2.5rem;
+  }
   .credits .close {
     position: absolute;
-    top: 1.75rem;
-    right: 1.75rem;
+    top: 1.1rem;
+    right: 1.25rem;
     background: none;
     border: 0;
     padding: 0;
     font: inherit;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
     color: inherit;
@@ -184,18 +189,20 @@ const credits = [
     margin: 0 0 2.5rem;
     font-family: var(--font-display);
     font-weight: 300;
-    font-size: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.2;
     letter-spacing: 0.25em;
     text-transform: uppercase;
   }
-  .credits .group { margin-bottom: 1.75rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  .credits .group { margin-bottom: 1.75rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .credits .group:last-child { margin-bottom: 0; }
   .credits .role {
-    margin: 0 0 0.4rem;
-    font-size: 0.8rem;
+    margin: 0 0 0.45rem;
+    font-size: 0.875rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
   }
-  .credits a, .credits span { font-size: 1rem; font-weight: 300; color: inherit; }
+  .credits a, .credits span { font-size: 0.85rem; line-height: 1.5; font-weight: 300; color: inherit; }
   .credits a { text-decoration: underline; text-underline-offset: 3px; }
 
   /* Stacks below 60% width, like Tidal */

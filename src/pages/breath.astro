@@ -9,41 +9,52 @@ import FaqBlock from "../components/FaqBlock.astro";
 import imgLeft from "../assets/images/offer-breath.jpg";
 import imgRight from "../assets/images/offer-freediving.jpg";
 
+// Diptych photos: any file named breath-1 / breath-2 in src/assets/images
+const found = import.meta.glob("../assets/images/breath-*.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+});
+const pick = (name) =>
+  Object.entries(found).find(([path]) => path.split("/").pop()?.startsWith(name + "."))?.[1];
+const breath1 = pick("breath-1");
+const breath2 = pick("breath-2");
+const breath3 = pick("breath-3");
+
 const mail = "mailto:anamapnea@gmail.com?subject=Breath%20coaching%20enquiry";
 
 const topics = [
-  { title: "Mechanics", text: "Although we have all been breathing every day since birth, I’m afraid this does not mean we breathe well. So we start by understanding your current breathing mechanics, how you move air into and out of the lungs, and learning techniques to support healthy lung function." },
-  { title: "Biochemistry", text: "As we breathe we exchange gases - namely oxygen and carbon dioxide - through our respiratory system and within the blood that courses through our bodies. These gases regulate our breathing, and through breathing practices we can balance these gases and in doing so find deeper calmness and relaxation." },
-  { title: "Nervous system", text: "Using the breath to navigate between our different states and strong emotions, however and in all ways they show up for you. This is a slow, titrating process in which we expand your window of tolerance gently and in doing so increase capacity and resilience." },
-  { title: "Interoception", text: "Developing greater and greater awareness of your internal state builds a strong body-mind connection. The more we can sense our experiences through our body, the more we can act in alignment with how we wish to show up in the world. We deepen this connection with ourselves through interoceptive practices." },
-  { title: "Breathing & sleep", text: "Circadian - and ultradian - rhythms are the absolute core foundation of our health. The different phases are associated with different brainwave states, and the ability to move - and breathe - through each phase undisturbed is essential for our wellbeing. That is why sleep is also at the core of this work. Allan Rechtschaffen said it well: “If sleep does not serve an absolutely vital function, then it is the biggest mistake the evolutionary process has ever made.”" },
-  { title: "Breathing & exercise", text: "There is much to explore with dynamic breathing patterns. Depending on your goals we can work with anything from air hunger tolerance and carbon dioxide sensitivity in day to day life, to breathing gears within energy systems and the adaptive mechanisms of hypoxia training." },
-  { title: "Resilience", text: "These practices correct breathing mechanics, balance gases in the body, and heighten interoceptive awareness, helping us move between nervous system states with greater ease and downregulate when needed. By learning these tools, we expand our window of tolerance for life's ebbs and flows, increasing our overall capacity and resilience." },
+  { title: "Mechanics", text: "Although we have all been breathing every day since birth, this does not guarantee we breathe well. We start by understanding our current breathing mechanics, how we move air into and out of the body, and techniques to support healthy lung function." },
+  { title: "Biochemistry", text: "As we breathe we exchange gases through our respiratory system and within the blood that courses through our bodies. These gases regulate our breathing, and through breath practices we can begin to balance gases, finding greater calmness and relaxation." },
+  { title: "Nervous system", text: "Using the breath we learn to downregulate our nervous system, so we can do so more readily when it becomes heightened. Learning to navigate between states - and sometimes strong emotions - is a slow, titrating process in which we learn to expand our window of tolerance, and in doing so increase our capacity and resilience." },
+  { title: "Interoception", text: "Developing greater awareness of our internal state builds a strong body-mind connection. The more we can sense our experiences through our body, the more we can act in alignment with how we wish to show up in the world. We deepen this connection with ourselves through interoceptive practices." },
+  { title: "Breathing & sleep", text: "Circadian - and ultradian - rhythms are a core foundation of our health. Different phases are associated with different brainwave states, and the ability to move - and breathe - through each phase undisturbed is essential for our wellbeing. That is why sleep is important for this work. Allan Rechtschaffen said it well: “If sleep does not serve an absolutely vital function, then it is the biggest mistake the evolutionary process has ever made.”" },
+  { title: "Breathing & exercise", text: "There is much to explore and expand through using dynamic breathing practices. Depending on our goals we can work with anything from air hunger tolerance and carbon dioxide sensitivity in day to day life, to breathing gears within energy systems and the adaptive mechanisms of hypoxia training for performance." },
+  { title: "Resilience", text: "Breath practices can improve breathing mechanics, balance gases in the body, and heighten interoceptive awareness, helping us move between nervous system states with greater ease, and downregulating when needed. By incorporating these tools in our lives, we expand our window of tolerance for life's ebbs and flows, increasing our overall capacity and resilience." },
 ];
 
 const faqs = [
-  { q: "Do I need any experience?", a: "No. You don't need any breathwork or meditation experience. We start from where you are, and I'll guide you through each step." },
-  { q: "What happens in the first session?", a: "We talk through how you're doing now and what you'd like to change. Then we take a simple baseline of your breathing and how you feel, using a few short measures, so we have a real starting point to work from and track against." },
-  { q: "How many sessions will I need, and how often?", a: "It depends on your starting point, your goals and how the practices settle into daily life. Many programmes run for around eight weeks, and some need longer. We'll talk it through on a discovery call and adjust as we go." },
-  { q: "How is this different from meditation, yoga or a breathwork class?", a: "A class gives you a general experience in a group. Here we work one-to-one from your own baseline, choose practices that suit you, and track how things change, so it becomes a skill you keep." },
-  { q: "Is breath coaching a medical treatment?", a: "No. Breath coaching supports wellbeing, but it isn't medical treatment and doesn't replace medical care. If you have a health condition, we'll work alongside your doctor, and I'll refer you on if something is outside the scope of coaching." },
+  { q: "Do I need any prior experience?", a: "No. We start from where you are, and I guide you through each step." },
+  { q: "What happens in the first session?", a: "We talk through how you're doing now and what you'd like to change. We take a simple baseline of your breathing and how you feel, using a few short measures, so we have a starting point to work from and track against." },
+  { q: "How is this different from a breathwork class?", a: "Here we work one-to-one from your own baseline, choose practices that suit you, and track how things change, so it becomes a skill you keep." },
+  { q: "Is breath coaching a medical treatment?", a: "No. Breath coaching supports wellbeing, but it doesn't replace medical care. If you have a health condition, we'll work alongside your doctor." },
   { q: "Are there reasons I shouldn't do breath practices?", a: "Sometimes. Certain health conditions mean some practices need adjusting, or a doctor's go-ahead. Before we start there's a short health screening, including medication and anything else I should know, so we choose what's safe for you." },
-  { q: "Will I need to practise between sessions?", a: "Yes. Short practices on most days are what build lasting change. They're usually 5 to 20 minutes, with video or audio guides, and I'll keep them realistic for your life." },
-  { q: "Are sessions online or in person?", a: "Sessions work well online, wherever you are in the world, and in person is possible when we're in the same place." },
-  { q: "What does it cost?", a: "Please get in touch to book a discovery call, where we can talk through options based on your needs and goals." },
+  { q: "Will I need to practise between sessions?", a: "Yes. Short practices on most days are what build lasting change. We will adjust the times based on your capacity and schedule, making them realistic for your life." },
+  { q: "What does it cost?", a: "Please book a discovery call where we can discuss options based on your needs and goals." },
 ];
 
 const steps = [
-  { label: "Arrive", text: "Online, coming to breath and body, guided" },
-  { label: "Feedback / goals", text: "Your goals dictate the coaching strategy" },
-  { label: "Explore baseline / current state", text: "We use different measures to understand your baseline and monitor your progress over the course" },
-  { label: "Explore breath", text: "I will introduce breathing practices for you depending on your goals" },
-  { label: "Integrate", text: "Consolidate the session through talk and guided practice" },
-  { label: "Home practice", text: "I will prescribe daily practices for you to build into your days until our next session" },
+  { label: "Arrive", text: "We meet online. Sessions start with a short guided breathing practice." },
+  { label: "Feedback / goals", text: "Talk and discuss. Your feedback and goals dictate the coaching strategy." },
+  { label: "Explore baseline / progress", text: "We take different measures to understand your baseline and monitor progress over the course." },
+  { label: "Explore breath", text: "I introduce and guide you through breathing practices, specific to your goals." },
+  { label: "Integrate", text: "Consolidate the session through discussion and guided practice." },
+  { label: "Home practice", text: "I prescribe practices for you to do throughout your week until our next session." },
 ];
 
 // bar colours for "How it works", light to dark (all darker than --tint)
-const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
+const shades = ["#e0eff7","#d6eaf4","#cce5f1","#c2e0ee","#b8dbeb","#aed6e8"];
+---
+
 
 <BaseLayout
   title="Breath Coaching | Anam Apnea"
@@ -57,14 +68,14 @@ const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
         <div class="block" aria-hidden="true"></div>
         <div>
           <h1>Breath Coaching</h1>
-          <p class="sub">A tool we can always access that can transform our lives.</p>
+          <p class="sub">Cultivating inner peace, freedom and resilience using the breath.</p>
         </div>
       </div>
 
       <div class="intro-grid">
         <div class="intro-text">
-          <p class="lead">Breathing well is fundamental to our health and to how we meet the world around us.</p>
-          <p class="body">Structured coaching tailored to each individual. For people wanting more harmony and capacity in their lives.</p>
+          <p class="lead">Breathing well is fundamental to our health and everyday life.</p>
+          <p class="body">Structured 1:1 online breath coaching tailored to each individual. For people wanting more harmony, capacity and resilience in their lives.</p>
           <a class="btn cta" href={mail}>Get in touch</a>
         </div>
 
@@ -78,12 +89,12 @@ const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
     </section>
 
     <!-- BLOCK 2 -->
-    <Quote cite="Thich Nhat Hanh" color="#93b8c0">“Breath is the bridge which connects life to consciousness, which unites your body to your thoughts.”</Quote>
+    <Quote cite="Thich Nhat Hanh" color="#c4e2f1" ink="#1a1d21" tone="light">“Breath is the bridge which connects life to consciousness, which unites your body to your thoughts.”</Quote>
 
     <!-- BLOCK 3: placeholders -->
     <section class="diptych">
-      <Image src={imgLeft} alt="Roisin with camera in water column" widths={[600, 800, 1400]} sizes="50vw" />
-      <Image src={imgRight} alt="Roisin with camera on sandy bottom of sea" widths={[600, 800, 1400]} sizes="50vw" />
+      <Image src={breath1} alt="sand and sea" widths={[600, 800, 1400]} sizes="50vw" />
+      <Image src={breath2} alt="sand and rockface" widths={[600, 800, 1400]} sizes="50vw" />
     </section>
 
     <!-- BLOCK 4 -->
@@ -106,7 +117,7 @@ const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
     <section class="how" data-tone="light">
       <div class="how-head">
         <h2 class="h">How it works</h2>
-        <p class="italic">The overall coaching structure is tailored to you and your goals. Each session will include guided breathing practices and these different stages</p>
+        <p class="italic">The overall coaching structure is tailored to you and your goals. Each session will include guided breathing practices and these different stages.</p>
       </div>
       <ol class="steps">
         {steps.map((s, i) => (
@@ -122,12 +133,12 @@ const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
     <!-- WHO -->
     <section class="who" data-tone="light">
       <h2 class="h">Who is this for?</h2>
-      <p class="italic">Breath coaching is open to everyone. Whether you struggle with your breath, feel anxious or stressed, or are an athlete looking to optimise performance, please get in touch. Please contact me to discuss. I work with people who wish to develop greater capacity and resilience to thrive in their lives, working together to support your nervous system and psychosomatic experience.</p>
+      <p class="italic">Breath coaching is open to everyone: people who find breathing difficult, feel anxious or stressed, or athletes looking to optimise performance. I work with people who want to build greater capacity and resilience in their lives, supporting the nervous system and the body-mind connection.</p>
       <a class="btn cta" href={mail}>Get in touch</a>
     </section>
 
     <!-- QUESTIONS -->
-    <FaqBlock items={faqs} image={imgLeft} />
+    <FaqBlock items={faqs} image={breath3 ?? imgLeft} />
 
   </div>
   <TrainingsPanel />
@@ -139,10 +150,10 @@ const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
     --split: calc(34.6vw + 3rem);                     /* where the right-hand column starts */
     --body: 1rem;                                     /* body text size */
     --h: 3rem;                                        /* big heading size (Approach etc.) */
-    --block: #93b8c0;     /* heading block = quote band */
-    --tint: #dcebef;      /* Approach background */
-    --light: #e8f1f3;  
-    --box: #fbfcfc;                                   /* lighter Details box */
+    --block: #c4e2f1;     /* heading block = quote band = home panel */
+    --tint: #e4f1f8;      /* Approach background */
+    --light: #edf6fa;
+    --box: #fbfdfe;       /* Details box */ 
     --rule: rgb(38 41 46 / 0.45);                     /* thin lines */
   }
 
@@ -179,7 +190,7 @@ const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
   .approach .btn { background: transparent; color: inherit; cursor: pointer; }
 
   /* BLOCK 1 */
-  .intro { background: var(--bg); padding: 12rem 0 7rem; }
+  .intro { background: var(--bg); padding: calc(10rem + 1.8vw) 0 5.5rem; }
   .title { display: flex; align-items: flex-start; gap: 3rem; }
   .block { flex: none; width: 4.6rem; height: 5rem; margin-top: 0.4rem; background: var(--block); }
   .title h1 {
@@ -193,8 +204,8 @@ const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
   .sub {
     font-family: var(--font-founders);
     font-weight: 300;
-    font-size: 1.1rem;
-    letter-spacing: 0.22em;
+    font-size: 1rem;
+    letter-spacing: 0.18em;
     line-height: 1.7;
     text-transform: uppercase;
     max-width: 72rem;
@@ -207,9 +218,10 @@ const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
     column-gap: 4rem;
     align-items: end;
     padding-inline: var(--pad);
-    margin-top: 6rem;
+    margin-top: 4rem;
+    align-items: start;
   }
-  .intro-text { max-width: 36rem; }
+  .intro-text { max-width: 36rem; padding-top: 2.5rem; }  /* lines up with "Details" in the box */
   .lead {
     font-family: var(--font-display);
     font-style: italic;
@@ -299,6 +311,7 @@ const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
   @media (max-width: 1040px) {
     .intro-grid { grid-template-columns: 1fr; row-gap: 3rem; align-items: start; }
     .details { width: 100%; }
+    .intro-text { padding-top: 0; }
   }
 
   /* 45% of your screen: one step down in size, and one photo only */
@@ -336,4 +349,19 @@ const shades = ["#d5e6ea","#c6dde3","#b7d3dc","#a8c9d4","#99bfcc","#8ab5c4"];---
     .stext { padding: 0.9rem var(--gutter) 0.5rem; }
     .who { padding-inline: var(--gutter); }
   }
+
+    /* line the label up with the first line of text */
+  .alabel h3 { padding-top: 0.2rem; }
+  .alabel .rule { margin-top: 0.92rem; }
+
+  /* smaller text on smaller screens, like Tidal */
+    @media (max-width: 1100px) {
+    .arow p, .stext { font-size: 1rem; }
+    .alabel h3 { font-size: 0.95rem; padding-top: 0.15rem; letter-spacing: 0.2em; }
+    .alabel .rule { margin-top: 0.82rem; }
+  }
+  @media (min-width: 701px) and (max-width: 1100px) {
+    .arow { grid-template-columns: 34vw minmax(0, 40rem); }
+  }
+
 </style>

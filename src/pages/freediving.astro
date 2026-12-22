@@ -5,43 +5,53 @@ import Quote from "../components/Quote.astro";
 import TrainingsPanel from "../components/TrainingsPanel.astro";
 import FaqBlock from "../components/FaqBlock.astro";
 
-// Stand-ins: swap for your two photos later
-import imgLeft from "../assets/images/offer-breath.jpg";
-import imgRight from "../assets/images/offer-freediving.jpg";
+// Photos: any file named freediving-1 / -2 / -3 in src/assets/images
+const found = import.meta.glob("../assets/images/freediving-*.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+});
+const pick = (name) =>
+  Object.entries(found).find(([path]) => path.split("/").pop()?.startsWith(name + "."))?.[1];
+const freediving1 = pick("freediving-1");
+const freediving2 = pick("freediving-2");
+const freediving3 = pick("freediving-3");
 
 const mail = "mailto:anamapnea@gmail.com?subject=Freediving%20enquiry";
 
 const topics = [
-  { title: "Somatics", text: "Gentle movement with the breath to release tension, and to listen to what your body is telling you" },
-  { title: "Relational", text: "Leaning into and learning in connection." },
-  { title: "Safety & Trust", text: "Safety underpins everything. We progress at a pace that feels steady and well supported." },
+  { title: "Safety & Trust", text: "Safety underpins how I teach. We progress at a pace that is well supported and feels steady to you." },
+  { title: "Skills", text: "Breathing and relaxation, equalisation, finning and safety skills, taught step by step in the pool and open water." },
+  { title: "Relational", text: "We learn together. Diving with a buddy builds trust, communication and care for one another." },
+  { title: "Somatics & Breathing", text: "Gentle movement & breath practice to feel into our sensations before we touch the water." },
+  { title: "Pleasure & Play", text: "Feel the water, move freely, and enjoy being in your body. Play is how we learn best." },
   { title: "Agency & Honesty", text: "You lead. We work with what is true for you, with no pressure to perform." },
 ];
 
 // bar colours for "Ways to learn with me", light to dark (all darker than --tint)
-const shades = ["#d2dfe8","#c6d6e2","#bacedc","#aec5d6","#a2bcd0","#96b3c9"];
+const shades = ["#d3e2ef","#c5d9ea","#b8d0e5","#abc8e0","#9ebfdb","#91b6d6"];
 
 const ways = [
+  { label: "AIDA & Molchanovs", text: "Certified AIDA & Molchanovs courses, from beginner to advanced, taught at a steady, supported pace." },
+  { label: "Coaching", text: "Ongoing guidance, in person or online." },
+  { label: "AIDA Youth", text: "Courses that are fun, where we develop comfort, confidence and skills in the water. Ages 6-15." },
+  { label: "Family & Youth", text: "Learning together, across ages, with the ocean as our classroom." },
   { label: "Private", text: "One-to-one sessions, in the water or online, shaped around you and your pace." },
-  { label: "Family & Youth", text: "Learning together, across ages, with the ocean as the classroom." },
-  { label: "On board", text: "Sessions from your yacht, in quiet bays. Unhurried, private and entirely yours." },
-  { label: "Courses", text: "Certified AIDA and Molchanovs courses, taught at a steady, supported pace." },
-  { label: "Coaching", text: "Ongoing guidance, in person or online, as your breath and confidence grow." },
 ];
 
-// Placeholder answers: replace with your own wording
 const faqs = [
-  { q: "Do I need any experience?", a: "No. We start from where you are, at a pace that feels steady and well supported." },
-  { q: "Can sessions take place on my yacht?", a: "Yes, please get in touch and we'll talk through what suits you and where you are." },
+  { q: "Do I need to be a good swimmer?", a: "You do not need to be a strong swimmer to freedive, although the more comfortable you are in the water, the easier it will be. Some courses have prerequisites, so please get in touch and we'll talk through what suits you." },
+  { q: "Is freediving safe?", a: "Safety underpins everything. We always dive with a buddy, stay within limits that feel comfortable, and choose conditions to suit your level. Courses follow AIDA and Molchanovs safety standards." },
+  { q: "Can sessions take place at my preferred location?", a: "Please get in touch and we'll talk through where you are and what we can do." },
   { q: "Can children and families join?", a: "Yes. Family and youth sessions are tailored to the ages and confidence of everyone taking part." },
-  { q: "Where do you teach?", a: "I'm based in Ireland and Europe, and can work with you anywhere in the world." },
+  { q: "Where do you teach?", a: "I teach in Ireland and across Europe during the summer months. Please contact me to find out more." },
 ];
 ---
 
 <BaseLayout
-  title="Freediving | Anam Apnea"
-  description="Freediving with Róisín Loughnane: private, family, group and youth sessions, and AIDA and Molchanovs courses, based in Ireland and Europe and available worldwide."
+  title="Freediving Courses in Ireland & Europe | Anam Apnea"
+  description="Freediving courses and coaching in Ireland and Europe: private, family, group and youth, with an AIDA & Molchanovs instructor."
 >
+
   <div class="page">
 
     <!-- BLOCK 1 -->
@@ -50,41 +60,39 @@ const faqs = [
         <div class="block" aria-hidden="true"></div>
         <div>
           <h1>Freediving</h1>
-          <p class="sub">Building inner awareness for embodied intelligence.</p>
+          <p class="sub">Deepening inner awareness for embodied intelligence.</p>
         </div>
       </div>
 
       <div class="intro-grid">
         <div class="intro-text">
           <p class="lead">Connect to your deeper self in nature.</p>
-          <p class="body">A practice of true presence and self awareness. I teach AIDA &amp; Molchanovs courses.</p>
+          <p class="body">A practice of true presence and self-awareness. I teach AIDA &amp; Molchanovs freediving courses in Ireland and Europe, from beginner to experienced divers.</p>
           <a class="btn cta" href={mail}>Get in touch</a>
         </div>
 
         <aside class="details">
           <h2>Details</h2>
           <p>Format: Private, Family, Group &amp; Youth</p>
-          <p>Based in: Ireland &amp; Europe</p>
+          <p>Locations: Ireland &amp; Europe</p>
           <p>Delivery: Global</p>
-          <p>Contact: anamapnea@gmail.com</p>
         </aside>
       </div>
     </section>
 
     <!-- BLOCK 2 -->
-    <Quote cite="Natalia Molchanova" color="#4a7ca6">“Freediving is not only a sport, it's a way to understand who we are.”</Quote>
+    <Quote cite="Natalia Molchanova" color="#8bb9da">“Freediving is not only a sport, it’s a way to understand who we are.”</Quote>
 
-    <!-- BLOCK 3: placeholders -->
+    <!-- BLOCK 3 -->
     <section class="diptych">
-      <Image src={imgLeft} alt="Roisin with camera in water column" widths={[600, 800, 1400]} sizes="50vw" />
-      <Image src={imgRight} alt="Roisin with camera on sandy bottom of sea" widths={[600, 800, 1400]} sizes="50vw" />
+      <Image src={freediving1} alt="Freediving instructor supporting a student floating in a pool" widths={[600, 800, 1400]} sizes="50vw" />
+      <Image src={freediving2} alt="A freediver descending a rope above a coral wall" widths={[600, 800, 1400]} sizes="50vw" />
     </section>
 
     <!-- BLOCK 4 -->
     <section class="approach" data-tone="light">
       <h2 class="h">Approach</h2>
-      <p class="italic">Freediving is a beautiful practice in which you can develop trust, focus, confidence and deepened embodied intelligence.</p>
-      <button type="button" class="btn cta" data-open-trainings>Background &amp; training</button>
+      <p class="italic">Freediving is a practice of presence. Through breath, calm and trust in the water, you build focus, confidence and a deeper connection with your body.</p>      <button type="button" class="btn cta" data-open-trainings>Background &amp; training</button>
 
       <div class="arows">
         {topics.map((t) => (
@@ -114,7 +122,7 @@ const faqs = [
     </section>
 
     <!-- QUESTIONS -->
-    <FaqBlock items={faqs} image={imgRight} />
+   <FaqBlock items={faqs} image={freediving3} grayscale={false} />
 
   </div>
   <TrainingsPanel />
@@ -126,10 +134,10 @@ const faqs = [
     --split: calc(34.6vw + 3rem);                     /* where the right-hand column starts */
     --body: 1rem;                                     /* body text size */
     --h: 3rem;                                        /* big heading size (Approach etc.) */
-    --block: #4a7ca6;
-    --tint: #e8eef3;
-    --light: #eff3f6;                                /* colour block beside the heading, same as the quote band */
-    --box: #fbfcfc;                                   /* lighter Details box */
+    --block: #8bb9da;     /* heading block = quote band = home panel */
+    --tint: #dfeaf3;      /* Approach background */
+    --light: #ecf3f9;
+    --box: #fbfcfd;       /* Details box */                                 /* lighter Details box */
     --rule: rgb(38 41 46 / 0.45);                     /* thin lines */
   }
 
@@ -164,7 +172,7 @@ const faqs = [
   .approach .btn { background: transparent; color: inherit; cursor: pointer; }
 
   /* BLOCK 1 */
-  .intro { background: var(--bg); padding: 12rem 0 7rem; }
+  .intro { background: var(--bg); padding: calc(10rem + 1.8vw) 0 5.5rem; }
   .title { display: flex; align-items: flex-start; gap: 3rem; }
   .block { flex: none; width: 4.6rem; height: 5rem; margin-top: 0.4rem; background: var(--block); }
   .title h1 {
@@ -178,8 +186,8 @@ const faqs = [
   .sub {
     font-family: var(--font-founders);
     font-weight: 300;
-    font-size: 1.1rem;
-    letter-spacing: 0.22em;
+    font-size: 1rem;
+    letter-spacing: 0.18em;
     line-height: 1.7;
     text-transform: uppercase;
     max-width: 72rem;
@@ -190,11 +198,11 @@ const faqs = [
     display: grid;
     grid-template-columns: minmax(0, 1fr) 24rem;
     column-gap: 4rem;
-    align-items: end;
     padding-inline: var(--pad);
-    margin-top: 6rem;
+    margin-top: 4rem;
+    align-items: start;
   }
-  .intro-text { max-width: 36rem; }
+  .intro-text { max-width: 36rem; padding-top: 2.5rem; }  /* lines up with "Details" in the box */
   .lead {
     font-family: var(--font-display);
     font-style: italic;
@@ -223,6 +231,11 @@ const faqs = [
     height: 85svh;
     min-height: 440px;
     object-fit: cover;
+  }
+
+  .diptych > :first-child :global(img),
+  .diptych > :global(img:first-child) {
+    object-position: 90% 50%;
   }
 
   /* BLOCK 4 */
@@ -281,12 +294,7 @@ const faqs = [
   @media (max-width: 1040px) {
     .intro-grid { grid-template-columns: 1fr; row-gap: 3rem; align-items: start; }
     .details { width: 100%; }
-  }
-
-  /* keeps the longer Approach labels on two lines at mid widths */
-  @media (max-width: 1100px) {
-    .alabel h3 { letter-spacing: 0.2em; }
-    .arow { grid-template-columns: 34vw minmax(0, 40rem); }
+    .intro-text { padding-top: 0; }
   }
 
   /* 45% of your screen: one step down in size, and one photo only */
@@ -323,4 +331,19 @@ const faqs = [
     .steps .rule { display: none; }
     .stext { padding: 0.9rem var(--gutter) 0.5rem; }
   }
+
+  /* line the label up with the first line of text */
+  .alabel h3 { padding-top: 0.2rem; }
+  .alabel .rule { margin-top: 0.92rem; }
+
+  /* mid and small screens */
+  @media (max-width: 1100px) {
+    .arow p, .stext { font-size: 1rem; }
+    .alabel h3 { font-size: 0.95rem; padding-top: 0.15rem; letter-spacing: 0.2em; }
+    .alabel .rule { margin-top: 0.82rem; }
+  }
+  @media (min-width: 701px) and (max-width: 1100px) {
+    .arow { grid-template-columns: 34vw minmax(0, 40rem); }
+  }
+  
 </style>

@@ -39,13 +39,22 @@ const nav = [
   const toggle = document.querySelector(".menu-toggle");
   const menu = document.getElementById("menu-panel");
   const label = toggle?.querySelector(".label");
+  let closeTimer;
 
   function setOpen(open) {
     if (!toggle || !menu || !label) return;
     toggle.setAttribute("aria-expanded", String(open));
     menu.classList.toggle("open", open);
     menu.setAttribute("aria-hidden", String(!open));
-    document.documentElement.classList.toggle("menu-open", open);
+        clearTimeout(closeTimer);
+    if (open) {
+      document.documentElement.classList.add("menu-open");
+    } else {
+      closeTimer = setTimeout(
+        () => document.documentElement.classList.remove("menu-open"),
+        700
+      );
+    }
     label.textContent = open ? "Close" : "Menu";
   }
 
@@ -164,7 +173,7 @@ const nav = [
     padding: 0;
     color: inherit;
     font: inherit;
-    font-size: 0.85rem;
+    font-size: 1rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
     cursor: pointer;
@@ -183,10 +192,15 @@ const nav = [
     grid-template-columns: 1fr 1fr;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.45s ease, visibility 0.45s;
+    pointer-events: none;
+    transition: opacity 0.6s ease, visibility 0s linear 0.6s;
   }
-  .menu.open { opacity: 1; visibility: visible; }
-
+  .menu.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.6s ease, visibility 0s;
+  }
   .menu .menu-image {
     background: var(--surface);
     display: flex;
@@ -227,6 +241,30 @@ const nav = [
   }
   .menu .menu-links a:hover { opacity: 0.7; }
 
+  /* Links drop away first when closing, and rise one after another when opening */
+  .menu .menu-links li {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease, transform 0.45s ease-in;
+  }
+  .menu.open .menu-links li {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s ease, transform 0.5s ease-out;
+  }
+  .menu.open .menu-links li:nth-child(1) { transition-delay: 0.4s; }
+  .menu.open .menu-links li:nth-child(2) { transition-delay: 0.65s; }
+  .menu.open .menu-links li:nth-child(3) { transition-delay: 0.9s; }
+  .menu.open .menu-links li:nth-child(4) { transition-delay: 1.15s; }
+
+  .menu .menu-contact { opacity: 0; transition: opacity 0.3s ease; }
+  .menu.open .menu-contact { opacity: 1; transition-delay: 0.8s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu, .menu .menu-image, .menu .menu-links,
+    .menu .menu-links li, .menu .menu-contact { transition: none; }
+  }
+
   .menu .menu-contact {
     position: absolute;
     right: var(--gutter);
@@ -239,7 +277,7 @@ const nav = [
   }
 
   /* SMALL SCREEN THRESHOLD: change 950px here (and in index.astro) */
-  @media (max-width: 950px) {
+  @media (max-width: 1100px) {
     .menu { grid-template-columns: 1fr; }
     .menu .menu-image { display: none; }
     .menu .menu-links {

@@ -1,9 +1,9 @@
 ---
-interface Props { cite?: string; color?: string; ink?: string }
-const { cite, color = "#6f97ad", ink = "#fff" } = Astro.props; // color = band, ink = text colour
+interface Props { cite?: string; color?: string; ink?: string; tone?: string }
+const { cite, color = "#6f97ad", ink = "#fff", tone } = Astro.props; // color = band, ink = text colour, tone = "light" for a light band
 ---
 
-<section class="quote-band" style={`--band:${color}; --q-ink:${ink}`}>
+<section class="quote-band" data-tone={tone} style={`--band:${color}; --q-ink:${ink}`}>
   <blockquote>
     <p><slot /></p>
     {cite && <footer>{cite}</footer>}
@@ -30,11 +30,10 @@ const { cite, color = "#6f97ad", ink = "#fff" } = Astro.props; // color = band, 
   }
   footer {
     font-family: var(--font-display);
-    font-weight: 300;
+    font-weight: 400;
     font-size: var(--step--1);
     letter-spacing: 0.25em;
     text-transform: uppercase;
-    opacity: 0.85;
   }
 
   @media (max-width: 780px) {

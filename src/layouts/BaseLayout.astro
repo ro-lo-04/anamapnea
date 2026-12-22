@@ -17,12 +17,18 @@ import ContactPopup from "../components/ContactPopup.astro";
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
 }
 
 const {
   title = "Anam Apnea",
-  description = "Breath coaching and freediving.", // placeholder: we'll write the real one together
+  description = "Breath coaching and freediving.",
+  image = "/og-image.jpg",
 } = Astro.props;
+
+const site = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL(image, site);
 ---
 
 <!doctype html>
@@ -32,9 +38,14 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="Anam Apnea" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>

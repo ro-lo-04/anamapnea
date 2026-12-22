@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/nunito": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/hanken-grotesk": "^5.3.1",

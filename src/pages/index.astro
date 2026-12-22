@@ -8,12 +8,16 @@ import portrait from "../assets/images/portrait.jpg";
 import band from "../assets/images/band.jpg";
 ---
 
-<BaseLayout title="Anam Apnea | Breath and Freediving">
+<BaseLayout
+  title="Anam Apnea | Breathing Coaching & Freediving"
+  description="Freediving courses from beginner to advanced with an AIDA & Molchanovs instructor in Ireland, plus 1:1 and online breath coaching."
+  image="/og-image.jpg"
+>
   <!-- HERO: two panels on wide screens, one on narrow -->
   <section class="hero">
     <div class="hero-panels">
       <div class="panel panel-1">
-        <Image src={heroLeft} alt="Replace with a description of the photo" widths={[800, 1200, 1600, 2400]} sizes="100vw" loading="eager" />
+        <Image src={heroLeft} alt="Róisín floating over sandy sea bottom" widths={[800, 1200, 1600, 2400]} sizes="100vw" loading="eager" />
       </div>
     </div>
     <div class="hero-text">
@@ -37,8 +41,7 @@ import band from "../assets/images/band.jpg";
       <h2><a href="/breath">Breath Coaching</a></h2>
       <p class="tagline">Cultivating inner peace, freedom and resilience using the breath.</p>
       <div class="actions">
-        <a class="read-more" href="/breath">Read mo
-        <span class="arrow" aria-hidden="true"></span></a>
+        <a class="read-more" href="/breath" aria-label="Read more about breath coaching">Read more <span class="arrow" aria-hidden="true"></span></a>
         <a class="btn" href="mailto:anamapnea@gmail.com?subject=Get%20in%20touch">Get in touch</a>
       </div>
     </article>
@@ -47,9 +50,9 @@ import band from "../assets/images/band.jpg";
       
       <p class="eyebrow">Private, Group &amp; Youth</p>
       <h2><a href="/freediving">Freediving</a></h2>
-      <p class="tagline">Deep inner awareness for embodied intelligence.</p>
+      <p class="tagline">Deepening inner awareness for embodied intelligence.</p>
       <div class="actions">
-        <a class="read-more" href="/freediving">Read more <span class="arrow" aria-hidden="true"></span></a>
+        <a class="read-more" href="/freediving" aria-label="Read more about freediving courses">Read more <span class="arrow" aria-hidden="true"></span></a>
         <a class="btn" href="mailto:anamapnea@gmail.com?subject=Get%20in%20touch">Get in touch</a>
       </div>
     </article>
@@ -66,14 +69,14 @@ import band from "../assets/images/band.jpg";
       <div class="about-body">
         <div class="about-copy">
           <p>My name is Róisín.</p>
-          <p>
-            I’m a freediver, …. Based in Ireland. My work moves between … and is centred on
-            creating where we can be present, sensitive, creative, …
-          </p>
+          <p>I’m a freediver, breath coach, marine biologist and photographer, based in Ireland.</p>
+          <p>As an AIDA &amp; Molchanovs freediving instructor, I teach beginners to experienced divers, privately and in groups, guiding you into deeper presence and ease in the water.</p>
+          <p>The water continues to teach me, and I aim to create a strong, safe environment in which you can learn.</p>
+
           <div class="expand" id="about-more" inert>
             <div class="expand-inner">
-              <p>More text goes here: the longer version of your story.</p>
-              <p>A second paragraph if you need one.</p>
+              <p>Breathing well is at the root of all good freediving and apnea (breathhold). This is why I also offer breath coaching, for those who prefer to keep their feet dry on the ground. Breath coaching is 1:1 and online, and no water experience is needed.</p>
+              <p>Through both, my intention is to support inner awareness, focus and trust.</p>
             </div>
           </div>
         </div>
@@ -88,7 +91,7 @@ import band from "../assets/images/band.jpg";
 
   <!-- WIDE IMAGE BAND -->
   <section class="band">
-    <Image src={band} alt="Replace with description" widths={[1200, 1800, 2400]} sizes="100vw" />
+    <Image src={band} alt="Red sea Acropora coral and orange fish" widths={[1200, 1800, 2400]} sizes="100vw" />
   </section>
 
   <TrainingsPanel />
@@ -175,10 +178,11 @@ import band from "../assets/images/band.jpg";
     justify-content: center;
     text-align: left;
   }
-  .offer-breath { background: #b9d3d8 !important; }      /* lighter sage */
-  .offer-freediving { background: #8aadca !important; }  /* lighter steel blue */
+  .offer-breath { background-color: #c4e2f1 !important; }
+  .offer-freediving { background-color: #8bb9da !important; }
 
   .offer-breath, .offer-freediving {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     min-height: 40vw;
     padding: clamp(3rem, 5vw, 6rem) clamp(1.5rem, 3.2vw, 5rem);
   }
@@ -360,33 +364,35 @@ import band from "../assets/images/band.jpg";
   .about-grid { padding-left: clamp(2rem, 14vw, 16rem); }  /* space left of the portrait (wide screens) */
 
 
-  /* ABOUT: wider and larger, like Tidal */
-  .about-grid {
-    justify-content: center;
-    padding-inline: clamp(2rem, 7vw, 9rem);   /* space each side: lower = wider block */
-  }
+    /* ABOUT: sized to match Tidal */
   @media (min-width: 951px) {
     .about-grid {
-      grid-template-columns: clamp(260px, 25vw, 560px) minmax(0, min(52vw, 62rem));  /* portrait width, text width */
+      justify-content: start;
+      padding-left: clamp(2rem, 6.8vw, 9rem);    /* space left of the portrait (Tidal about 6.9vw) */
+      padding-right: var(--gutter);
+      grid-template-columns: clamp(260px, 24.2vw, 560px) minmax(0, min(52vw, 62rem));  /* portrait width, text width */
       column-gap: clamp(3rem, 6.5vw, 9rem);
     }
   }
 
   .about-copy p {
-    font-size: clamp(1rem, 0.8rem + 0.6vw, 1rem);   /* TEXT SIZE: raise the 1.4rem to go bigger */
+    font-size: clamp(1rem, 0.6rem + 0.6vw, 1.5rem);   /* TEXT SIZE */
     line-height: 1.65;
-    margin: 0 0 1.6em;
+    margin: 0 0 1.2em;
   }
   .role {
-    font-size: clamp(1rem, 0.8rem + 0.65vw, 1.2rem);  /* HEADING under the portrait */
+    font-size: clamp(1rem, 0.6rem + 0.8vw, 1.5rem);   /* caption under the portrait */
     line-height: 1.8;
-
+    margin: 2.6rem 0 0;                               /* space between photo and caption */
   }
-  .about-actions .btn { font-size: 0.85rem; padding: 0.95rem 2.2rem; }
-  .text-toggle { font-size: 0.85rem; }
+  .about-actions .btn {
+    font-size: 1.1rem;
+    padding: 0.72rem 2.6rem;                          /* shorter, wider button like Tidal's */
+  }
+  .text-toggle { font-size: 1rem; }
 
   @media (max-width: 950px) {
-    .about-grid { padding-inline: var(--gutter); }
+    .about-grid { padding-inline: var(--gutter); justify-content: center; }
   }
 
 </style>
