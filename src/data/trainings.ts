@@ -3,7 +3,7 @@ export const trainings = [
     group: "Breath",
     items: [
       // Add the year and number of hours when you have them
-      { title: "Breath Science Facilitator Training", meta: "The School of Breath Science, 2026" },
+      { title: "Breath Science Facilitator", meta: "The School of Breath Science, 2026" },
     ],
   },
   {
