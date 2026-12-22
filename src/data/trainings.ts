@@ -10,7 +10,7 @@ export const trainings = [
     group: "Freediving",
     items: [
       { title: "AIDA Youth Instructor", meta: "AIDA, 2026" },
-      { title: "AIDA Depth Instructor", meta: "Blue Element, Dominica, 2026" },
+      { title: "AIDA Depth Competition Safety", meta: "Blue Element, Dominica, 2026" },
       { title: "Molchanovs & AIDA Freediving Instructor, with Julia Mouce", meta: "APNEA BALI, 2023" },
       { title: "Freediving Emergency Medical Responder (FEMR)", meta: "2024, 2025, 2026" },
       { title: "Coaching, teaching and deep safety, Kalamata Freedivers", meta: "GREECE, MAY–OCTOBER 2024" },
