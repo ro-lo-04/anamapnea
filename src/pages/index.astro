@@ -395,4 +395,9 @@ import band from "../assets/images/band.jpg";
     .about-grid { padding-inline: var(--gutter); justify-content: center; }
   }
 
+    /* phone: choose which part of the hero photo stays in view */
+  @media (max-width: 700px) {
+    .panel-1 :global(img) { object-position: 30% 50%; }
+  }
+
 </style>
