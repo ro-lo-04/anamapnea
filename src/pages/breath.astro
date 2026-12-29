@@ -20,6 +20,13 @@ const breath1 = pick("breath-1");
 const breath2 = pick("breath-2");
 const breath3 = pick("breath-3");
 
+// Your photo for the booking panel: save it as src/assets/images/portrait.jpg
+const portraitFiles = import.meta.glob("../assets/images/portrait.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+});
+const portrait = Object.values(portraitFiles)[0];
+
 const mail = "mailto:hello@anamapnea.com?subject=Breath%20coaching%20enquiry";
 
 const topics = [
@@ -53,8 +60,6 @@ const steps = [
 
 // bar colours for "How it works", light to dark (all darker than --tint)
 const shades = ["#e0eff7","#d6eaf4","#cce5f1","#c2e0ee","#b8dbeb","#aed6e8"];
-
-const book = "https://cal.com/anamapnea/discover-breath";
 ---
 
 
@@ -136,8 +141,66 @@ const book = "https://cal.com/anamapnea/discover-breath";
     <section class="who" data-tone="light">
       <h2 class="h">Who is this for?</h2>
       <p class="italic">Breath coaching is open to everyone: people who find breathing difficult, feel anxious or stressed, or athletes looking to optimise performance. I work with people who want to build greater capacity and resilience in their lives, supporting the nervous system and the body-mind connection.</p>
-      <a class="btn cta" href={book}>Book a discovery call</a>
-      <p class="alt">Or email <a href="mailto:hello@anamapnea.com">hello@anamapnea.com</a></p>
+    </section>
+
+    <!-- BOOK A CALL -->
+    <section class="book" id="book" data-tone="light">
+      <h2 class="h">Book a discovery call</h2>
+
+      <div class="book-card">
+        <aside class="book-info">
+          {portrait && (
+            <div class="avatar">
+              <Image src={portrait} alt="Róisín Loughnane" width={240} height={240} />
+            </div>
+          )}
+          <p class="host">Róisín Loughnane</p>
+          <h3 class="evt">Introduction Call</h3>
+          <p class="meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            20 min
+          </p>
+          <p class="meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg>
+            Online (Google Meet)
+          </p>
+          <p class="desc">A relaxed conversation to learn about your goals and whether breath coaching is a good fit for you.</p>
+        </aside>
+
+        <div class="book-frame">
+          <div id="my-cal-inline-discover-breath" style="width:100%"></div>
+        </div>
+      </div>
+
+      <script is:inline>
+        (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+
+        Cal("init", "discover-breath", { origin: "https://app.cal.com" });
+        Cal.config = Cal.config || {};
+        Cal.config.forwardQueryParams = true;
+
+        Cal.ns["discover-breath"]("inline", {
+          elementOrSelector: "#my-cal-inline-discover-breath",
+          config: { "layout": "month_view", "useSlotsViewOnSmallScreen": "true", "theme": "light" },
+          calLink: "anamapnea/discover-breath",
+        });
+
+        Cal.ns["discover-breath"]("ui", {
+          "theme": "light",
+          "cssVarsPerTheme": {
+            "light": {
+              "cal-brand": "#aed6e8",
+              "cal-brand-emphasis": "#a3c8de",
+              "cal-brand-text": "#1a1d21",
+              "cal-bg": "#f0f1f3",
+              "cal-bg-emphasis": "#e3edf4",
+              "cal-bg-muted": "#f0f1f3"
+            }
+          },
+          "hideEventTypeDetails": true,
+          "layout": "month_view"
+        });
+      </script>
     </section>
 
     <!-- QUESTIONS -->
@@ -156,7 +219,7 @@ const book = "https://cal.com/anamapnea/discover-breath";
     --block: #c4e2f1;     /* heading block = quote band = home panel */
     --tint: #e4f1f8;      /* Approach background */
     --light: #edf6fa;
-    --box: #fbfdfe;       /* Details box */ 
+    --box: #fbfdfe;       /* Details box */
     --rule: rgb(38 41 46 / 0.45);                     /* thin lines */
   }
 
@@ -219,7 +282,6 @@ const book = "https://cal.com/anamapnea/discover-breath";
     display: grid;
     grid-template-columns: minmax(0, 1fr) 24rem;
     column-gap: 4rem;
-    align-items: end;
     padding-inline: var(--pad);
     margin-top: 4rem;
     align-items: start;
@@ -308,7 +370,7 @@ const book = "https://cal.com/anamapnea/discover-breath";
   .stext { font-weight: 300; font-size: 1.125rem; line-height: 1.6; padding-right: var(--gutter); }
 
   /* WHO */
-  .who { background: var(--bg); padding: 6rem var(--pad) 13rem; }
+  .who { background: var(--bg); padding: 6rem var(--pad) 10rem; }
 
   /* 60% of your screen: Details box drops below the text */
   @media (max-width: 1040px) {
@@ -353,18 +415,73 @@ const book = "https://cal.com/anamapnea/discover-breath";
     .who { padding-inline: var(--gutter); }
   }
 
-    /* line the label up with the first line of text */
+  /* line the label up with the first line of text */
   .alabel h3 { padding-top: 0.2rem; }
   .alabel .rule { margin-top: 0.92rem; }
 
   /* smaller text on smaller screens, like Tidal */
-    @media (max-width: 1100px) {
+  @media (max-width: 1100px) {
     .arow p, .stext { font-size: 1rem; }
     .alabel h3 { font-size: 0.95rem; padding-top: 0.15rem; letter-spacing: 0.2em; }
     .alabel .rule { margin-top: 0.82rem; }
   }
   @media (min-width: 701px) and (max-width: 1100px) {
     .arow { grid-template-columns: 34vw minmax(0, 40rem); }
+  }
+
+  /* BOOK A CALL */
+  .book { background: var(--bg); padding: 0 var(--pad) 10rem; text-align: center; }
+  .book .h { margin-bottom: 4rem; }
+
+  /* wide screens: your details on the left, calendar on the right */
+  .book-card {
+    max-width: 56rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 19rem minmax(0, 1fr);
+    column-gap: 3rem;
+    align-items: start;
+    text-align: left;
+  }
+  .book-info {
+    padding: 0.5rem 2.5rem 1rem 0;
+    border-right: 1px solid rgb(38 41 46 / 0.15);
+    min-height: 20rem;
+  }
+  .avatar { width: 5rem; height: 5rem; border-radius: 50%; overflow: hidden; margin-bottom: 1.25rem; }
+  .avatar :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .host { font-weight: 300; font-size: 1rem; opacity: 0.6; margin: 0 0 0.4rem; }
+  .evt {
+    font-family: var(--font-founders);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 1.5rem;
+  }
+  .meta { display: flex; align-items: center; gap: 0.6rem; font-weight: 300; font-size: 1rem; margin: 0 0 0.7rem; }
+  .meta svg { width: 1.15rem; height: 1.15rem; flex: none; }
+  .desc { font-weight: 300; font-size: 1rem; line-height: 1.7; margin: 1.5rem 0 0; }
+  .book-frame { min-width: 0; background: transparent; }
+
+  /* smaller screens: your details on top, calendar below, like Tidal */
+  @media (max-width: 1100px) {
+    .book-card { grid-template-columns: 1fr; row-gap: 2.5rem; max-width: 26rem; }
+    .book-info {
+      border-right: 0;
+      padding: 0;
+      min-height: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .meta { justify-content: center; }
+    .desc { max-width: 22rem; }
+  }
+
+  @media (max-width: 700px) {
+    .book { padding-inline: var(--gutter); }
   }
 
 </style>
