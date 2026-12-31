@@ -17,6 +17,10 @@
     document.addEventListener("mouseover", (e) => {
       const hit = e.target instanceof Element && e.target.closest("a, button");
       dot.classList.toggle("is-active", Boolean(hit));
+
+      // over the booking calendar (an iframe): hide the dot, show the normal cursor
+      const inCal = e.target instanceof Element && e.target.closest("iframe, .book-frame");
+      dot.classList.toggle("hidden", Boolean(inCal));
     });
 
     function tick() {
@@ -48,5 +52,6 @@
     transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
   }
   .cursor.visible { opacity: 1; }
+  .cursor.hidden { opacity: 0 !important; }
   .cursor.is-active { width: 38px; height: 38px; opacity: 0.55; }
 </style>
